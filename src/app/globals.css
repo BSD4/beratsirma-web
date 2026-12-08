@@ -1,0 +1,155 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-serif: var(--font-cormorant), Georgia, serif;
+  --font-sans: var(--font-jakarta), system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
+
+  --color-obsidian: #0A0C0F;
+  --color-obsidian-card: #12151B;
+  --color-obsidian-elevated: #181C24;
+  --color-obsidian-border: #232834;
+
+  --color-alabaster: #F5F4EF;
+  --color-alabaster-card: #FFFFFF;
+  --color-alabaster-border: #E2DFD5;
+
+  --color-bronze: #C49A52;
+  --color-bronze-light: #DFBE82;
+  --color-bronze-dark: #946B24;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: #0A0C0F;
+  color: #F4F3EF;
+}
+
+body {
+  font-family: var(--font-jakarta), system-ui, sans-serif;
+  font-weight: 400;
+  background-color: #0A0C0F;
+  color: #F4F3EF;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background-color: rgba(196, 154, 82, 0.32);
+  color: #F4F3EF;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Subtle architectural grid & ambient glow */
+.bg-arch-grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.028) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.028) 1px, transparent 1px);
+  background-size: 72px 72px;
+}
+
+.bronze-glow {
+  background:
+    radial-gradient(ellipse 55% 48% at 78% 28%, rgba(196, 154, 82, 0.16), transparent 72%),
+    radial-gradient(ellipse 40% 45% at 15% 75%, rgba(196, 154, 82, 0.07), transparent 70%);
+}
+
+/* Ultra-subtle editorial film grain overlay */
+.bg-grain {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 0);
+  background-size: 24px 24px;
+}
+
+/* Cursor-reactive Spotlight Card */
+.spotlight-card {
+  position: relative;
+  --mx: 50%;
+  --my: 50%;
+}
+.spotlight-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    420px circle at var(--mx) var(--my),
+    rgba(196, 154, 82, 0.14),
+    transparent 65%
+  );
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  pointer-events: none;
+  z-index: 1;
+}
+.spotlight-card:hover::before {
+  opacity: 1;
+}
+
+/* Silky infinite marquees (Webflow studio style) */
+@keyframes marquee-left {
+  0% { transform: translateX(0%); }
+  100% { transform: translateX(-50%); }
+}
+
+@keyframes marquee-right {
+  0% { transform: translateX(-50%); }
+  100% { transform: translateX(0%); }
+}
+
+.animate-marquee-left {
+  display: flex;
+  width: max-content;
+  animation: marquee-left 36s linear infinite;
+}
+
+.animate-marquee-right {
+  display: flex;
+  width: max-content;
+  animation: marquee-right 40s linear infinite;
+}
+
+.animate-marquee-slow {
+  display: flex;
+  width: max-content;
+  animation: marquee-left 48s linear infinite;
+}
+
+.marquee-wrapper:hover .animate-marquee-left,
+.marquee-wrapper:hover .animate-marquee-right,
+.marquee-wrapper:hover .animate-marquee-slow {
+  animation-play-state: paused;
+}
+
+.marquee-mask {
+  mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+  -webkit-mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+}
+
+/* Subtle shimmering bronze border for featured elements */
+@keyframes bronze-pulse-border {
+  0%, 100% { border-color: rgba(196, 154, 82, 0.42); }
+  50% { border-color: rgba(223, 190, 130, 0.85); }
+}
+
+.featured-bronze-border {
+  animation: bronze-pulse-border 4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-marquee-left,
+  .animate-marquee-right,
+  .animate-marquee-slow {
+    animation: none;
+  }
+}
