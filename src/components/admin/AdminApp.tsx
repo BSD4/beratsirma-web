@@ -1443,7 +1443,7 @@ export function AdminApp({
                           id: `work-${Date.now()}`,
                           title: "Yeni Çalışma Başlığı",
                           client: "Firma Adı",
-                          category: "Sosyal Medya",
+                          category: "Kampanya & Sosyal Medya",
                           type: "image",
                           image: "/portfolio/sm-atiker.jpg",
                           featuredOnHome: true,
@@ -1670,29 +1670,54 @@ export function AdminApp({
                       />
 
                       {item.type === "video" && (
-                        <Field label="YouTube Video ID (örn: _emCszaemfw)">
-                          <input
-                            className={INPUT_CLS}
-                            value={item.youtubeId || ""}
-                            placeholder="YouTube video ID"
-                            onChange={(e) =>
-                              updateContent((p) => {
-                                const next = [...p.portfolioSection.items];
-                                next[originalIdx] = {
-                                  ...next[originalIdx],
-                                  youtubeId: e.target.value.trim(),
-                                };
-                                return {
-                                  ...p,
-                                  portfolioSection: {
-                                    ...p.portfolioSection,
-                                    items: next,
-                                  },
-                                };
-                              })
-                            }
-                          />
-                        </Field>
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                          <Field label="YouTube Video ID (örn: _emCszaemfw)">
+                            <input
+                              className={INPUT_CLS}
+                              value={item.youtubeId || ""}
+                              placeholder="YouTube video ID"
+                              onChange={(e) =>
+                                updateContent((p) => {
+                                  const next = [...p.portfolioSection.items];
+                                  next[originalIdx] = {
+                                    ...next[originalIdx],
+                                    youtubeId: e.target.value.trim(),
+                                  };
+                                  return {
+                                    ...p,
+                                    portfolioSection: {
+                                      ...p.portfolioSection,
+                                      items: next,
+                                    },
+                                  };
+                                })
+                              }
+                            />
+                          </Field>
+                          <Field label="veya Direkt MP4 Video URL">
+                            <input
+                              className={INPUT_CLS}
+                              value={item.videoUrl || ""}
+                              placeholder="https://.../video.mp4"
+                              onChange={(e) =>
+                                updateContent((p) => {
+                                  const next = [...p.portfolioSection.items];
+                                  next[originalIdx] = {
+                                    ...next[originalIdx],
+                                    videoUrl: e.target.value.trim(),
+                                  };
+                                  return {
+                                    ...p,
+                                    portfolioSection: {
+                                      ...p.portfolioSection,
+                                      items: next,
+                                    },
+                                  };
+                                })
+                              }
+                            />
+                          </Field>
+                        </div>
                       )}
 
                       {item.type === "pdf" && (

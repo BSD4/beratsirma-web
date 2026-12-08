@@ -166,22 +166,32 @@ export function ProjectsSection({
                             : "aspect-[16/10]"
                         }`}
                       >
-                        <Image
-                          src={item.image}
-                          alt={`${item.title} — ${item.client}`}
-                          fill
-                          unoptimized={isExternalOrData(item.image)}
-                          sizes={
-                            isFeaturedWide
-                              ? "(max-width: 1024px) 100vw, 66vw"
-                              : "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                          }
-                          className={`${
-                            item.fit === "contain"
-                              ? "object-contain p-3"
-                              : "object-cover object-center"
-                          } transition-transform duration-700 ease-out group-hover:scale-[1.06]`}
-                        />
+                        {item.image ? (
+                          <Image
+                            src={item.image}
+                            alt={`${item.title} — ${item.client}`}
+                            fill
+                            unoptimized={isExternalOrData(item.image)}
+                            sizes={
+                              isFeaturedWide
+                                ? "(max-width: 1024px) 100vw, 66vw"
+                                : "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                            }
+                            className={`${
+                              item.fit === "contain"
+                                ? "object-contain p-3"
+                                : "object-cover object-center"
+                            } transition-transform duration-700 ease-out group-hover:scale-[1.06]`}
+                          />
+                        ) : item.videoUrl ? (
+                          <video
+                            src={`${item.videoUrl}#t=0.5`}
+                            preload="metadata"
+                            muted
+                            playsInline
+                            className="w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+                          />
+                        ) : null}
 
                         {item.type === "video" ? (
                           <div className="absolute inset-0 bg-black/30 group-hover:bg-black/15 transition-colors flex items-center justify-center">
@@ -287,7 +297,7 @@ export function ProjectsSection({
           </AnimatePresence>
         </motion.div>
 
-        {(activeCategory === "Tümü" || activeCategory === "Sosyal Medya") &&
+        {(activeCategory === "Tümü" || activeCategory === "Video & Reels") &&
           data.reelsLinks.length > 0 && (
             <div className="mt-10 rounded-3xl bg-[#12151B] border border-white/[0.08] p-5 sm:p-7">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-5">
@@ -390,7 +400,19 @@ export function ProjectsSection({
                 </div>
               </div>
 
-              {activeModal.type === "video" && activeModal.youtubeId ? (
+              {activeModal.type === "video" && activeModal.videoUrl ? (
+                <div className="relative w-full bg-black flex items-center justify-center">
+                  <video
+                    key={activeModal.videoUrl}
+                    src={activeModal.videoUrl}
+                    poster={activeModal.image || undefined}
+                    controls
+                    autoPlay
+                    playsInline
+                    className="w-full max-h-[75vh] object-contain bg-black"
+                  />
+                </div>
+              ) : activeModal.type === "video" && activeModal.youtubeId ? (
                 <div className="relative aspect-video w-full bg-black">
                   <iframe
                     src={`https://www.youtube.com/embed/${activeModal.youtubeId}?autoplay=1&rel=0`}
