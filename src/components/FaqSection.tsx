@@ -27,8 +27,8 @@ export function FaqSection() {
             </h2>
           </div>
           <p className="text-sm text-[#9CA3AF] max-w-sm leading-relaxed">
-            Sosyal medya reklamları, Google Ads &amp; SEO, video çekimi, kurumsal kimlik ve web
-            süreçleri hakkında en sık gelen sorular.
+            Sosyal medya yönetimi, Instagram ve Google reklamları, SEO, ürün çekimi, tanıtım
+            filmi, katalog, web sitesi ve yapay zekâ otomasyonu hakkında en sık sorulanlar.
           </p>
         </div>
 
