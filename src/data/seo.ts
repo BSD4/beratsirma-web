@@ -1,77 +1,91 @@
 export const SEO_CONFIG = {
   siteUrl: (process.env.NEXT_PUBLIC_SITE_URL || "https://www.beratsirma.com.tr").replace(/\/$/, ""),
   siteName: "Berat Sırma",
-  defaultTitle: "Berat Sırma | Dijital Pazarlama, Google Ads, SEO, Prodüksiyon & Web",
+  defaultTitle: "Berat Sırma | Dijital Pazarlama, Sosyal Medya, Google Reklam & Tasarım",
   defaultDescription:
-    "KOBİ ve kurumsal firmalar için tek elden sosyal medya reklam yönetimi, Google Ads & SEO, yapay zekâ destekli performans pazarlama, ürün fotoğraf-video çekimi, kurumsal tanıtım filmi, grafik tasarım, kurumsal kimlik ve web sitesi çözümleri.",
-  ogTitle: "Berat Sırma — Dijital Pazarlama, Google Ads, SEO, Prodüksiyon & Web",
+    "İşletmeniz için sosyal medya yönetimi, Instagram ve Google reklamları, Google'da üst sıralara çıkma (SEO), ürün fotoğraf ve video çekimi, tanıtım filmi, grafik tasarım, katalog, kurumsal kimlik ve web sitesi hizmetlerini tek elden sunuyorum.",
+  ogTitle: "Berat Sırma — Dijital Pazarlama, Sosyal Medya, Google Reklam, Çekim & Web",
   ogDescription:
-    "Firmanızın reklam, Google görünürlüğü, video prodüksiyon, kurumsal kimlik, baskı tasarım, web sitesi ve yapay zekâ otomasyon süreçlerini tek elden ve ölçülebilir verilerle yönetiyorum.",
+    "Sosyal medya yönetimi, Instagram & Google reklamları, SEO, ürün fotoğraf-video çekimi, tanıtım filmi, grafik tasarım, baskı ve web sitesi — firmanızın tüm reklam ve dijital işleri tek elden.",
   googleVerification: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION || undefined,
 };
 
 export const SEO_KEYWORDS: string[] = [
-  // Marka & Konumlandırma
+  // Marka & Genel Dijital Reklam
   "Berat Sırma",
+  "dijital pazarlama",
   "dijital pazarlama uzmanı",
-  "dijital pazarlama danışmanlığı",
-  "performans pazarlama uzmanı",
-  "growth marketing uzmanı",
-  "büyüme stratejileri danışmanı",
-  "KOBİ dijital pazarlama",
-  "B2B dijital pazarlama",
-  "kurumsal dijital dönüşüm",
+  "dijital reklam",
+  "internet reklamcılığı",
+  "reklam yönetimi",
+  "firma reklam yönetimi",
+  "satış artırma reklamları",
 
-  // Sosyal Medya & Meta Reklamları (Trend)
+  // Sosyal Medya & Instagram / Facebook Reklamları
   "sosyal medya yönetimi",
+  "sosyal medya reklam",
   "sosyal medya reklam yönetimi",
-  "Instagram reklam yönetimi",
-  "Meta Ads uzmanı",
-  "Facebook Instagram sponsorlu reklam",
+  "sosyal medya reklam verme",
+  "sosyal medya danışmanlığı",
+  "sosyal medya içerik üretimi",
+  "instagram reklam verme",
+  "instagram reklam yönetimi",
+  "instagram sponsorlu reklam",
+  "facebook reklam yönetimi",
   "reklam bütçe yönetimi",
-  "rakip analizi ve hedef kitle analizi",
-  "dönüşüm oranı optimizasyonu",
-  "CRO danışmanlığı",
+  "rakip analizi",
 
-  // Google Ads, SEO & Yapay Zekâ Arama (GEO Trend)
-  "Google Ads yönetimi",
-  "Google Ads uzmanı",
-  "Google reklam yönetimi",
-  "SEO danışmanlığı",
+  // Google Reklamları & SEO (Google'da İlk Sırada Çıkma)
+  "google reklam",
+  "google reklam verme",
+  "google ads yönetimi",
+  "google ads uzmanı",
+  "google da ilk sırada çıkma",
+  "google da üst sıralara çıkma",
+  "google haritalar kaydı",
+  "google haritalar üst sırada çıkma",
+  "seo hizmeti",
+  "seo çalışması",
+  "seo uzmanı",
   "arama motoru optimizasyonu",
-  "teknik SEO",
-  "yerel SEO",
-  "Google Haritalar SEO",
-  "yapay zeka SEO",
-  "GEO arama optimizasyonu",
 
-  // Video, Reels & Prodüksiyon (Yüksek Trend)
-  "kurumsal tanıtım filmi",
+  // Ürün Fotoğrafı, Video Çekimi, Tanıtım Filmi & Reels
   "ürün fotoğraf çekimi",
   "ürün video çekimi",
-  "Reels video prodüksiyon",
-  "sosyal medya video çekimi",
-  "reklam filmi prodüksiyonu",
-  "3D ürün animasyonu",
+  "tanıtım filmi çekimi",
+  "kurumsal tanıtım filmi",
+  "firma tanıtım filmi",
+  "fabrika tanıtım filmi",
+  "reklam filmi çekimi",
+  "reels video çekimi",
+  "instagram video çekimi",
+  "tanıtım videosu",
+  "3d ürün animasyonu",
 
   // Grafik Tasarım, Baskı & Kurumsal Kimlik
+  "grafik tasarım",
   "grafik tasarım hizmeti",
-  "kurumsal kimlik tasarımı",
   "logo tasarımı",
+  "kurumsal kimlik tasarımı",
   "katalog tasarımı",
-  "broşür ve afiş tasarımı",
+  "broşür tasarımı",
+  "afiş tasarımı",
+  "el ilanı tasarımı",
+  "kartvizit tasarımı",
   "ambalaj tasarımı",
-  "baskıya hazır grafik tasarım",
+  "kutu tasarımı",
+  "baskı tasarımı",
+  "sosyal medya post tasarımı",
 
-  // Web, E-Ticaret, Yapay Zekâ Otomasyon & Veri
-  "kurumsal web sitesi tasarımı",
-  "hızlı web tasarım",
+  // Web Sitesi, E-Ticaret & İş Kolaylaştıran Sistemler
+  "web sitesi yaptırma",
+  "kurumsal web sitesi",
+  "firma web sitesi",
+  "web tasarım",
+  "e-ticaret sitesi yaptırma",
   "e-ticaret sitesi kurulumu",
   "yapay zeka otomasyon",
-  "AI iş süreçleri otomasyonu",
-  "CRM kurulumu ve müşteri takibi",
-  "veri analitiği ve iş zekası",
-  "reklam ROI raporlama",
+  "müşteri takip sistemi",
 ];
 
 export interface SeoFaqItem {
@@ -81,66 +95,66 @@ export interface SeoFaqItem {
 
 export const SEO_FAQS: SeoFaqItem[] = [
   {
-    question: "Sosyal medya reklamları ve Google Ads yönetimini birlikte mi yürütüyorsunuz?",
+    question: "Sosyal medya yönetimi ve Instagram reklamlarını birlikte mi yapıyorsunuz?",
     answer:
-      "Evet. Instagram/Facebook (Meta Ads) reklamları, Google Arama/Alışveriş reklamları ve SEO çalışmalarını tek bir büyüme planında birleştiriyorum. Rakip analizi yaparak reklam bütçenizin doğru hedef kitleye, ölçülebilir satış ve talep dönüşümü getirecek şekilde harcanmasını sağlıyorum.",
+      "Evet. Hesabınızın düzenli içeriklerini, tasarım ve Reels videolarını hazırlıyor; Instagram ve Facebook reklamlarını rakip analizi yaparak doğru müşteriye ulaşacak ve satış/talep getirecek şekilde yönetiyorum.",
   },
   {
-    question: "SEO ve Google görünürlüğü çalışmaları ne kadar sürede sonuç verir?",
+    question: "Google reklamları ve Google'da üst sıralara çıkma (SEO) ne kadar sürede sonuç verir?",
     answer:
-      "Google Ads reklamlarıyla ilk haftadan itibaren hedefli müşteri talepleri almaya başlarken; teknik SEO, içerik optimizasyonu ve Google Haritalar (yerel SEO) çalışmalarıyla ortalama 2–4 ay içinde reklamsız organik aramalarda kalıcı üst sıralara çıkılır.",
+      "Google reklamlarıyla (Google Ads) ilk haftadan itibaren aramalarda görünür olup müşteri telefonu ve teklif talebi almaya başlarsınız. SEO ve Google Haritalar çalışmalarıyla ise 2–4 ay içinde reklamsız aramalarda da kalıcı olarak üst sıralara çıkarsınız.",
   },
   {
-    question: "Ürün fotoğrafı, video çekimi ve kurumsal tanıtım filmi de yapıyor musunuz?",
+    question: "Ürün fotoğraf çekimi, video çekimi ve tanıtım filmi de yapıyor musunuz?",
     answer:
-      "Evet. Fabrika ve tesis tanıtım filmleri, ürün fotoğraf-video çekimleri, dikey Reels reklam videoları ve 3D ürün animasyonlarının tamamını çekimden kurguya kadar üstleniyorum. Böylece reklam ve sosyal medya tarafında başka bir ekibe ihtiyaç kalmaz.",
+      "Evet. Firma ve fabrika tanıtım filmi, ürün fotoğraf-video çekimi, Instagram Reels videoları ve 3D ürün animasyonlarını çekimden kurguya kadar tek elden yapıyorum. Başka bir fotoğrafçı ya da prodüksiyon ekibi aramanıza gerek kalmaz.",
   },
   {
-    question: "Grafik tasarım ve baskı materyallerini baskıya hazır teslim ediyor musunuz?",
+    question: "Logo, katalog, broşür ve ambalaj tasarımlarını baskıya hazır mı teslim ediyorsunuz?",
     answer:
-      "Evet. Logo ve kurumsal kimlik, ürün kataloğu, broşür, el ilanı, fuar görselleri, kartvizit ve ambalaj tasarımlarının tümünü matbaa standartlarına uygun, CMYK renk profili ve kesim paylarıyla doğrudan baskıya hazır olarak teslim ediyorum.",
+      "Evet. Logo ve kurumsal kimlik, ürün kataloğu, broşür, afiş, el ilanı, kartvizit ve ambalaj/kutu tasarımlarının tamamını doğrudan matbaaya verebileceğiniz şekilde baskıya hazır teslim ediyorum.",
   },
   {
-    question: "Kurumsal web sitesi, e-ticaret ve yapay zekâ otomasyon desteğiniz neleri kapsıyor?",
+    question: "Firma web sitesi ve e-ticaret sitesi kurulumu da yapıyor musunuz?",
     answer:
-      "Google hız ve SEO kriterlerine tam uyumlu kurumsal web siteleri, e-ticaret altyapıları, WhatsApp/form talep takibi, CRM entegrasyonları ve tekrarlayan işleri hızlandıran yapay zekâ destekli otomasyon sistemleri kuruyorum.",
+      "Evet. Telefonda ve bilgisayarda hızlı açılan, Google aramalarına uyumlu kurumsal web siteleri, e-ticaret siteleri, WhatsApp/form müşteri takip sistemleri ve işlerinizi hızlandıran yapay zekâ otomasyonları kuruyorum.",
   },
   {
-    question: "Türkiye'nin her şehrindeki KOBİ ve kurumsal firmalarla çalışıyor musunuz?",
+    question: "Türkiye'nin her şehrindeki firmalarla çalışıyor musunuz?",
     answer:
-      "Evet. Dijital pazarlama, Google Ads, SEO, grafik tasarım, web yazılım ve raporlama süreçlerini Türkiye genelinde uzaktan kesintisiz yönetiyorum; kurumsal tanıtım filmi ve ürün çekimleri için ise yerinde prodüksiyon desteği sağlıyorum.",
+      "Evet. Sosyal medya yönetimi, Instagram ve Google reklamları, SEO, grafik tasarım ve web sitesi süreçlerini Türkiye'nin her yerindeki firmalar için uzaktan kesintisiz yürütüyorum; tanıtım filmi ve ürün çekimleri için de yerinde çekim desteği veriyorum.",
   },
 ];
 
 export const SEO_SERVICE_OFFERS = [
   {
-    name: "Sosyal Medya & Meta Reklam Yönetimi",
+    name: "Sosyal Medya Yönetimi & Instagram Reklamları",
     description:
-      "Instagram ve Facebook performans reklamları, ürün satışı ve marka bilinirliği kampanyaları, rakip analizi ve bütçe optimizasyonu.",
+      "Instagram ve Facebook reklam verme, düzenli sosyal medya yönetimi, ürün satışı ve marka bilinirliği reklamları, rakip analizi ve bütçe yönetimi.",
   },
   {
-    name: "Google Ads & SEO (Arama Motoru Optimizasyonu)",
+    name: "Google Reklamları (Google Ads) & SEO Hizmeti",
     description:
-      "Google Arama, Alışveriş ve Haritalar reklam yönetimi, teknik SEO, yerel SEO ve yapay zekâ arama görünürlüğü (GEO).",
+      "Google reklam verme, Google'da ilk sırada çıkma çalışmaları, SEO optimizasyonu ve Google Haritalar görünürlüğü.",
   },
   {
-    name: "Video, Animasyon & Ürün Fotoğraf Prodüksiyonu",
+    name: "Ürün Fotoğraf Çekimi, Video & Tanıtım Filmi",
     description:
-      "Kurumsal tanıtım filmi, ürün fotoğraf ve video çekimi, dikey Reels reklam videoları ve 3D ürün animasyonları.",
+      "Ürün fotoğraf ve video çekimi, kurumsal firma ve fabrika tanıtım filmi, Instagram Reels çekimi ve 3D ürün animasyonu.",
   },
   {
-    name: "Grafik Tasarım, Baskı Materyalleri & Kurumsal Kimlik",
+    name: "Grafik Tasarım, Kurumsal Kimlik & Baskı Tasarımı",
     description:
-      "Logo, kurumsal kimlik, katalog, broşür, afiş, ambalaj ve matbaaya hazır baskı tasarımları.",
+      "Logo tasarımı, kurumsal kimlik, katalog, broşür, afiş, kartvizit, ambalaj tasarımı ve matbaaya hazır teslim.",
   },
   {
     name: "Kurumsal Web Sitesi, E-Ticaret & Yapay Zekâ Otomasyon",
     description:
-      "SEO uyumlu hızlı kurumsal web siteleri, e-ticaret sistemleri, CRM ve yapay zekâ iş otomasyonu.",
+      "Hızlı firma web sitesi yaptırma, e-ticaret sitesi kurulumu, müşteri takip sistemi ve iş hızlandıran yapay zekâ çözümleri.",
   },
   {
-    name: "Veri Analitiği, Dönüşüm Optimizasyonu & Bütçe Raporlama",
+    name: "Rakip Analizi & Reklam Bütçe Raporlama",
     description:
-      "İstatistik temelli rakip ve hedef kitle analizi, reklam geri dönüş (ROAS/ROI) takibi ve şeffaf performans raporlaması.",
+      "İstatistik temelli rakip ve müşteri analizi, reklam bütçesinin verimli kullanılması ve anlaşılır aylık sonuç raporları.",
   },
 ];

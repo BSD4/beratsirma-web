@@ -11,25 +11,26 @@ import { SEO_CONFIG } from "@/data/seo";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Portfolyo Arşivi — Sosyal Medya, Web, Video Prodüksiyon & Baskı İşleri",
+  title: "Portfolyo — Sosyal Medya, Web Sitesi, Video Çekimi & Grafik Tasarım İşleri",
   description:
-    "Berat Sırma portfolyo arşivi: kurumsal web sitesi, sosyal medya reklam tasarımları, Reels video prodüksiyonu, kurumsal tanıtım filmi, katalog, afiş, ambalaj ve 3D animasyon çalışmaları.",
+    "Berat Sırma portfolyo: firma web sitesi, sosyal medya reklam tasarımları, Reels video çekimleri, kurumsal tanıtım filmi, katalog, broşür, afiş, ambalaj ve 3D animasyon çalışmaları.",
   keywords: [
     "Berat Sırma portfolyo",
-    "dijital pazarlama portfolyo",
-    "kurumsal tanıtım filmi örnekleri",
-    "Reels video prodüksiyon örnekleri",
-    "sosyal medya tasarım portfolyo",
-    "katalog ve ambalaj tasarımı",
-    "kurumsal web tasarım örnekleri",
+    "sosyal medya tasarım örnekleri",
+    "tanıtım filmi örnekleri",
+    "ürün video çekimi örnekleri",
+    "reels video çekimi",
+    "katalog ve broşür tasarımı",
+    "ambalaj ve logo tasarımı",
+    "firma web sitesi örnekleri",
   ],
   alternates: {
     canonical: "/projeler",
   },
   openGraph: {
-    title: "Portfolyo Arşivi | Berat Sırma",
+    title: "Portfolyo | Berat Sırma",
     description:
-      "Sosyal medya reklamları, kurumsal tanıtım filmi, Reels prodüksiyonu, grafik tasarım, baskı materyalleri ve web projeleri.",
+      "Sosyal medya tasarımları, tanıtım filmleri, ürün videoları, grafik-baskı tasarımları ve firma web siteleri.",
     url: `${SEO_CONFIG.siteUrl}/projeler`,
   },
 };

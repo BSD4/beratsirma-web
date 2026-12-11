@@ -1,17 +1,17 @@
 import { ImageResponse } from "next/og";
 
 export const runtime = "edge";
-export const alt = "Berat Sırma — Dijital Pazarlama, Google Ads, SEO, Prodüksiyon & Web";
+export const alt = "Berat Sırma — Dijital Pazarlama, Sosyal Medya, Google Reklam & Tasarım";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
 const TAGS = [
-  "Sosyal Medya & Meta Ads",
-  "Google Ads & SEO",
-  "Tanıtım Filmi & Reels",
-  "Grafik & Kurumsal Kimlik",
-  "Web Sitesi & AI Otomasyon",
-  "Veri Analitiği",
+  "Sosyal Medya & Instagram Reklam",
+  "Google Reklam & SEO",
+  "Tanıtım Filmi & Ürün Çekimi",
+  "Grafik Tasarım & Baskı",
+  "Web Sitesi & E-Ticaret",
+  "Rakip & Bütçe Analizi",
 ];
 
 export default function OpenGraphImage() {
@@ -84,8 +84,8 @@ export default function OpenGraphImage() {
               color: "#B4BCC9",
             }}
           >
-            KOBİ ve kurumsal markalar için ölçülebilir dijital pazarlama, performans reklamları,
-            prodüksiyon ve web çözümleri.
+            İşletmeniz için sosyal medya yönetimi, Instagram ve Google reklamları, SEO, ürün
+            çekimi, tanıtım filmi, grafik tasarım ve web sitesi.
           </div>
         </div>
 
