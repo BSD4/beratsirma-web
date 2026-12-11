@@ -6,6 +6,7 @@ import {
 } from "next/font/google";
 import "./globals.css";
 import { SITE } from "@/data/site";
+import { SEO_CONFIG, SEO_FAQS, SEO_KEYWORDS, SEO_SERVICE_OFFERS } from "@/data/seo";
 
 const cormorantGaramond = Cormorant_Garamond({
   subsets: ["latin", "latin-ext"],
@@ -36,41 +37,55 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  metadataBase: new URL(SITE.url),
+  metadataBase: new URL(SEO_CONFIG.siteUrl),
   title: {
-    default: `${SITE.name} — ${SITE.roleTitle}`,
-    template: `%s | ${SITE.name}`,
+    default: SEO_CONFIG.defaultTitle,
+    template: `%s | ${SEO_CONFIG.siteName}`,
   },
-  description: SITE.description,
-  keywords: [
-    "Berat Sırma",
-    "Büyüme Stratejileri",
-    "Dijital Pazarlama Danışmanlığı",
-    "Dijital Dönüşüm",
-    "KOBİ Büyüme Danışmanı",
-    "Veri Analitiği ve İş Zekâsı",
-    "Marka Yönetimi",
-    "Yapay Zekâ ve Otomasyon",
-    "Stratejik İş Ortağı",
-  ],
-  authors: [{ name: SITE.name, url: SITE.url }],
+  description: SEO_CONFIG.defaultDescription,
+  applicationName: SEO_CONFIG.siteName,
+  keywords: SEO_KEYWORDS,
+  authors: [{ name: SITE.name, url: SEO_CONFIG.siteUrl }],
   creator: SITE.name,
+  publisher: SITE.name,
+  category: "business",
+  alternates: {
+    canonical: "/",
+    languages: {
+      "tr-TR": "/",
+    },
+  },
   openGraph: {
     type: "website",
     locale: "tr_TR",
-    url: SITE.url,
-    siteName: SITE.name,
-    title: `${SITE.name} — Veriden Stratejiye. Ölçülebilir Büyümeye.`,
-    description: SITE.description,
+    url: SEO_CONFIG.siteUrl,
+    siteName: SEO_CONFIG.siteName,
+    title: SEO_CONFIG.ogTitle,
+    description: SEO_CONFIG.ogDescription,
   },
   twitter: {
     card: "summary_large_image",
-    title: `${SITE.name} — ${SITE.roleTitle}`,
-    description: SITE.description,
+    title: SEO_CONFIG.ogTitle,
+    description: SEO_CONFIG.ogDescription,
   },
   robots: {
     index: true,
     follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-video-preview": -1,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+    },
+  },
+  verification: {
+    google: SEO_CONFIG.googleVerification,
+  },
+  formatDetection: {
+    telephone: true,
+    email: true,
+    address: false,
   },
 };
 
@@ -81,22 +96,81 @@ export default function RootLayout({
 }>) {
   const jsonLd = {
     "@context": "https://schema.org",
-    "@type": "Person",
-    name: SITE.name,
-    url: SITE.url,
-    email: `mailto:${SITE.email}`,
-    telephone: SITE.phoneRaw,
-    jobTitle: SITE.roleTitle,
-    description: SITE.description,
-    knowsAbout: [
-      "Growth Marketing",
-      "Dijital Pazarlama",
-      "Marka Yönetimi",
-      "Veri Analitiği ve İş Zekâsı",
-      "Dijital Dönüşüm",
-      "Yapay Zekâ ve Otomasyon",
-      "İş Geliştirme",
-      "E-Ticaret",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": `${SEO_CONFIG.siteUrl}/#website`,
+        url: SEO_CONFIG.siteUrl,
+        name: SEO_CONFIG.siteName,
+        description: SEO_CONFIG.defaultDescription,
+        inLanguage: "tr-TR",
+        publisher: { "@id": `${SEO_CONFIG.siteUrl}/#person` },
+      },
+      {
+        "@type": "Person",
+        "@id": `${SEO_CONFIG.siteUrl}/#person`,
+        name: SITE.name,
+        url: SEO_CONFIG.siteUrl,
+        email: `mailto:${SITE.email}`,
+        telephone: SITE.phoneRaw,
+        jobTitle: SITE.roleTitle,
+        description: SEO_CONFIG.defaultDescription,
+        knowsAbout: [
+          "Dijital Pazarlama",
+          "Performans Pazarlama",
+          "Growth Marketing",
+          "Sosyal Medya Reklam Yönetimi",
+          "Meta Ads",
+          "Google Ads Yönetimi",
+          "Arama Motoru Optimizasyonu (SEO)",
+          "Kurumsal Tanıtım Filmi ve Ürün Prodüksiyonu",
+          "Grafik Tasarım ve Kurumsal Kimlik",
+          "Kurumsal Web Tasarım ve E-Ticaret",
+          "Yapay Zekâ ve İş Otomasyonu",
+          "Veri Analitiği ve İş Zekâsı",
+        ],
+      },
+      {
+        "@type": "ProfessionalService",
+        "@id": `${SEO_CONFIG.siteUrl}/#service`,
+        name: `${SITE.name} — ${SITE.roleTitle}`,
+        url: SEO_CONFIG.siteUrl,
+        image: `${SEO_CONFIG.siteUrl}/opengraph-image`,
+        telephone: SITE.phoneRaw,
+        email: SITE.email,
+        priceRange: "$$",
+        description: SEO_CONFIG.defaultDescription,
+        areaServed: {
+          "@type": "Country",
+          name: "Türkiye",
+        },
+        founder: { "@id": `${SEO_CONFIG.siteUrl}/#person` },
+        hasOfferCatalog: {
+          "@type": "OfferCatalog",
+          name: "Dijital Pazarlama, Reklam, Tasarım, Prodüksiyon ve Web Hizmetleri",
+          itemListElement: SEO_SERVICE_OFFERS.map((offer) => ({
+            "@type": "Offer",
+            itemOffered: {
+              "@type": "Service",
+              name: offer.name,
+              description: offer.description,
+              areaServed: "TR",
+            },
+          })),
+        },
+      },
+      {
+        "@type": "FAQPage",
+        "@id": `${SEO_CONFIG.siteUrl}/#faq`,
+        mainEntity: SEO_FAQS.map((faq) => ({
+          "@type": "Question",
+          name: faq.question,
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: faq.answer,
+          },
+        })),
+      },
     ],
   };
 

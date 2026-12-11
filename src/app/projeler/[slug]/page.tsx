@@ -6,6 +6,7 @@ import { ArrowLeft, ArrowRight, ArrowUpRight, Check } from "lucide-react";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { PROJECTS } from "@/data/site";
+import { SEO_CONFIG } from "@/data/seo";
 
 export function generateStaticParams() {
   return PROJECTS.map((p) => ({ slug: p.slug }));
@@ -19,9 +20,33 @@ export async function generateMetadata({
   const { slug } = await params;
   const project = PROJECTS.find((p) => p.slug === slug);
   if (!project) return { title: "Proje Bulunamadı" };
+  const pageUrl = `${SEO_CONFIG.siteUrl}/projeler/${project.slug}`;
   return {
-    title: project.title,
+    title: `${project.title} — ${project.client}`,
     description: project.summary,
+    keywords: [
+      project.client,
+      project.sector,
+      project.category,
+      "Berat Sırma",
+      "dijital pazarlama vaka çalışması",
+      "kurumsal proje örneği",
+    ],
+    alternates: {
+      canonical: `/projeler/${project.slug}`,
+    },
+    openGraph: {
+      type: "article",
+      url: pageUrl,
+      title: `${project.title} | Berat Sırma`,
+      description: project.summary,
+      images: [
+        {
+          url: project.image,
+          alt: project.title,
+        },
+      ],
+    },
   };
 }
 
@@ -36,9 +61,48 @@ export default async function ProjectDetailPage({
 
   const project = PROJECTS[idx];
   const nextProject = PROJECTS[(idx + 1) % PROJECTS.length];
+  const caseStudyJsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Ana Sayfa", item: SEO_CONFIG.siteUrl },
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: "Portfolyo Arşivi",
+            item: `${SEO_CONFIG.siteUrl}/projeler`,
+          },
+          {
+            "@type": "ListItem",
+            position: 3,
+            name: project.title,
+            item: `${SEO_CONFIG.siteUrl}/projeler/${project.slug}`,
+          },
+        ],
+      },
+      {
+        "@type": "CreativeWork",
+        name: project.title,
+        description: project.summary,
+        url: `${SEO_CONFIG.siteUrl}/projeler/${project.slug}`,
+        image: project.image.startsWith("http")
+          ? project.image
+          : `${SEO_CONFIG.siteUrl}${project.image}`,
+        creator: { "@type": "Person", name: "Berat Sırma", url: SEO_CONFIG.siteUrl },
+        genre: project.category,
+        about: project.sector,
+      },
+    ],
+  };
 
   return (
     <div id="top" className="min-h-screen flex flex-col bg-obsidian text-[#F4F3EF]">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(caseStudyJsonLd) }}
+      />
       <Navbar />
       <main className="flex-1 pt-28 pb-20">
         <div className="max-w-6xl mx-auto px-5 sm:px-8">

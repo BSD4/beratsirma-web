@@ -5,7 +5,7 @@ export const SITE = {
   roleTitle: "Dijital Pazarlama, Reklam, Tasarım ve Web Yönetimi",
   description:
     "Firmalar için sosyal medya reklam yönetimi, Google Ads & SEO, video/fotoğraf çekimi, tanıtım filmi, grafik tasarım, baskı materyalleri, kurumsal kimlik ve web sitesi hizmetlerini tek elden sunuyorum.",
-  url: process.env.NEXT_PUBLIC_SITE_URL || "https://beratsirma.com",
+  url: process.env.NEXT_PUBLIC_SITE_URL || "https://www.beratsirma.com.tr",
   email: "sirma_berat@hotmail.com",
   phoneDisplay: "0539 731 5397",
   phoneRaw: "+905397315397",

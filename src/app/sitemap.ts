@@ -1,8 +1,9 @@
 import type { MetadataRoute } from "next";
-import { PROJECTS, SITE } from "@/data/site";
+import { PROJECTS } from "@/data/site";
+import { SEO_CONFIG } from "@/data/seo";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = SITE.url.replace(/\/$/, "");
+  const baseUrl = SEO_CONFIG.siteUrl;
   const now = new Date();
 
   const staticRoutes: MetadataRoute.Sitemap = [
