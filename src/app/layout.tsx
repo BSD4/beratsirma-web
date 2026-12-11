@@ -115,6 +115,14 @@ export default function RootLayout({
         telephone: SITE.phoneRaw,
         jobTitle: SITE.roleTitle,
         description: SEO_CONFIG.defaultDescription,
+        knowsLanguage: "tr",
+        ...(process.env.NEXT_PUBLIC_SOCIAL_LINKS
+          ? {
+              sameAs: process.env.NEXT_PUBLIC_SOCIAL_LINKS.split(",")
+                .map((s) => s.trim())
+                .filter(Boolean),
+            }
+          : {}),
         knowsAbout: [
           "Dijital Pazarlama ve 360 Derece Dijital Reklam",
           "Kurumsal Sosyal Medya Yönetimi",
@@ -147,6 +155,14 @@ export default function RootLayout({
           "@type": "Country",
           name: "Türkiye",
         },
+        serviceType: [
+          "Sosyal Medya Yönetimi ve Instagram Reklamları",
+          "Google Ads Yönetimi ve SEO Hizmeti",
+          "Ürün Fotoğraf Çekimi ve Kurumsal Tanıtım Filmi",
+          "Grafik Tasarım, Kurumsal Kimlik ve Katalog Tasarımı",
+          "Kurumsal Web Sitesi, E-Ticaret ve Yapay Zekâ Otomasyonu",
+          "Rakip Analizi ve Reklam Bütçe Raporlama",
+        ],
         founder: { "@id": `${SEO_CONFIG.siteUrl}/#person` },
         hasOfferCatalog: {
           "@type": "OfferCatalog",
@@ -182,6 +198,14 @@ export default function RootLayout({
       lang="tr"
       className={`${cormorantGaramond.variable} ${plusJakartaSans.variable} ${jetbrainsMono.variable}`}
     >
+      <head>
+        <link
+          rel="alternate"
+          type="text/plain"
+          href="/llms.txt"
+          title="LLMs.txt — Berat Sırma"
+        />
+      </head>
       <body className="font-sans bg-obsidian text-[#F4F3EF] antialiased">
         <script
           type="application/ld+json"
