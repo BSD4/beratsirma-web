@@ -54,13 +54,15 @@ export async function getCmsContent(): Promise<CmsContent> {
         }
       );
       if (res.ok) {
-        const data = (await res.json()) as { result?: string | CmsContent | null };
+        const data = (await res.json()) as { result?: unknown };
         if (data.result) {
-          const parsed =
-            typeof data.result === "string"
-              ? (JSON.parse(data.result) as Partial<CmsContent>)
-              : (data.result as Partial<CmsContent>);
-          return mergeWithDefaults(parsed);
+          let parsed: unknown = data.result;
+          for (let i = 0; i < 3 && typeof parsed === "string"; i += 1) {
+            parsed = JSON.parse(parsed);
+          }
+          if (parsed && typeof parsed === "object") {
+            return mergeWithDefaults(parsed as Partial<CmsContent>);
+          }
         }
       }
     } catch (err) {
@@ -85,17 +87,15 @@ export async function saveCmsContent(content: CmsContent): Promise<{
 
   // Save to Upstash Redis / Vercel KV when configured
   if (hasKvConfig()) {
-    const res = await fetch(
-      `${process.env.KV_REST_API_URL}/set/${encodeURIComponent(KV_KEY)}`,
-      {
-        method: "POST",
-        headers: {
-          Authorization: `Bearer ${process.env.KV_REST_API_TOKEN}`,
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify(JSON.stringify(merged)),
-      }
-    );
+    const res = await fetch(`${process.env.KV_REST_API_URL}`, {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${process.env.KV_REST_API_TOKEN}`,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(["SET", KV_KEY, JSON.stringify(merged)]),
+      cache: "no-store",
+    });
     if (!res.ok) {
       const txt = await res.text();
       throw new Error(`KV kayıt hatası: ${txt}`);
@@ -116,11 +116,14 @@ export async function saveCmsContent(content: CmsContent): Promise<{
 
 export async function resetCmsContent(): Promise<void> {
   if (hasKvConfig()) {
-    await fetch(`${process.env.KV_REST_API_URL}/del/${encodeURIComponent(KV_KEY)}`, {
+    await fetch(`${process.env.KV_REST_API_URL}`, {
       method: "POST",
       headers: {
         Authorization: `Bearer ${process.env.KV_REST_API_TOKEN}`,
+        "Content-Type": "application/json",
       },
+      body: JSON.stringify(["DEL", KV_KEY]),
+      cache: "no-store",
     });
     return;
   }

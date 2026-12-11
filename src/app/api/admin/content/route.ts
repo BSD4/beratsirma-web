@@ -9,12 +9,21 @@ import {
 } from "@/lib/cms-storage";
 import type { CmsContent } from "@/types/cms";
 
+export const dynamic = "force-dynamic";
+
 export async function GET() {
   const content = await getCmsContent();
-  return NextResponse.json({
-    content,
-    storageMode: getStorageMode(),
-  });
+  return NextResponse.json(
+    {
+      content,
+      storageMode: getStorageMode(),
+    },
+    {
+      headers: {
+        "Cache-Control": "no-store, max-age=0",
+      },
+    }
+  );
 }
 
 export async function PUT(request: Request) {
