@@ -15,6 +15,7 @@ import {
   Loader2,
   Lock,
   LogOut,
+  Mail,
   Plus,
   RotateCcw,
   Save,
@@ -30,8 +31,10 @@ import {
   type ArchiveItem,
 } from "@/data/portfolio-archive";
 import { ImageField } from "@/components/admin/ImageField";
+import { OutreachTab } from "@/components/admin/OutreachTab";
 
 type TabId =
+  | "outreach"
   | "general"
   | "hero"
   | "problems"
@@ -40,7 +43,8 @@ type TabId =
   | "portfolio"
   | "about";
 
-const TABS: { id: TabId; label: string; icon: typeof Settings }[] = [
+const TABS: { id: TabId; label: string; icon: typeof Settings; badge?: string }[] = [
+  { id: "outreach", label: "B2B Mail Marketing", icon: Mail, badge: "KOBİ" },
   { id: "general", label: "Genel & İletişim", icon: Settings },
   { id: "hero", label: "Hero (İlk Ekran)", icon: LayoutDashboard },
   { id: "problems", label: "Sorun & Çözüm", icon: HelpCircle },
@@ -362,7 +366,12 @@ export function AdminApp({
                   }`}
                 >
                   <Icon className="w-4 h-4 shrink-0" />
-                  <span>{tab.label}</span>
+                  <span className="flex-1">{tab.label}</span>
+                  {tab.badge && (
+                    <span className="text-[9px] font-mono uppercase px-1.5 py-0.5 rounded-full bg-[#C49A52]/25 text-[#DFBE82] border border-[#C49A52]/40">
+                      {tab.badge}
+                    </span>
+                  )}
                 </button>
               );
             })}
@@ -371,6 +380,9 @@ export function AdminApp({
 
         {/* Active Editor Area */}
         <main className="lg:col-span-9 space-y-6 pb-20">
+          {/* ================= 0. B2B MAIL MARKETING ================= */}
+          {activeTab === "outreach" && <OutreachTab showToast={showToast} />}
+
           {/* ================= 1. GENERAL & CONTACT ================= */}
           {activeTab === "general" && (
             <div className="space-y-6">

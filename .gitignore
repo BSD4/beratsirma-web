@@ -27,3 +27,6 @@ npm-debug.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# local outreach test data
+src/data/outreach-data.json
