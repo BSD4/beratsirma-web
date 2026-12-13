@@ -49,6 +49,7 @@ interface OutreachPutPayload {
   settings?: Partial<OutreachSettings>;
   templates?: OutreachTemplate[];
   resetTemplateId?: string;
+  resetAllTemplates?: boolean;
   updateRecord?: {
     id: string;
     status?: OutreachStatus;
@@ -81,6 +82,10 @@ export async function PUT(request: Request) {
 
     if (Array.isArray(body.templates) && body.templates.length > 0) {
       next.templates = body.templates;
+    }
+
+    if (body.resetAllTemplates) {
+      next.templates = DEFAULT_OUTREACH_TEMPLATES.map((t) => ({ ...t }));
     }
 
     if (body.resetTemplateId) {

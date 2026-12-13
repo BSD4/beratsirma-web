@@ -129,6 +129,7 @@ export function OutreachTab({
   const [allowDuplicate, setAllowDuplicate] = useState(false);
   const [subjectDraft, setSubjectDraft] = useState("");
   const [bodyDraft, setBodyDraft] = useState("");
+  const [testEmail, setTestEmail] = useState("sirma_berat@hotmail.com");
   const [sending, setSending] = useState(false);
   const [sendingTest, setSendingTest] = useState(false);
 
@@ -394,8 +395,73 @@ export function OutreachTab({
   }, [data, historyFilter, historyCityFilter, historySectorFilter, historySearch]);
 
   // Actions
+  const handleFixReplyToSameDomain = async () => {
+    if (!data) return;
+    setSavingSettings(true);
+    try {
+      const res = await fetch("/api/admin/outreach", {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          settings: { replyTo: "iletisim@beratsirma.com.tr" },
+        }),
+      });
+      const json = await res.json();
+      if (!res.ok) throw new Error(json.error || "Ayar güncellenemedi.");
+      const saved = json.data as OutreachData;
+      setData(saved);
+      setSettingsDraft({ ...saved.settings });
+      showToast(
+        "ok",
+        "Yanıt adresi iletisim@beratsirma.com.tr olarak güncellendi (Hotmail spam uyuşmazlığı giderildi)."
+      );
+    } catch (err) {
+      showToast("err", err instanceof Error ? err.message : "Güncelleme hatası.");
+    } finally {
+      setSavingSettings(false);
+    }
+  };
+
+  const handleResetAllTemplates = async () => {
+    if (
+      !window.confirm(
+        "Tüm 11 şablon spam-dostu (UTM'siz, tek temiz linkli) güncel varsayılan haline sıfırlansın mı?"
+      )
+    ) {
+      return;
+    }
+    setSavingSettings(true);
+    try {
+      const res = await fetch("/api/admin/outreach", {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ resetAllTemplates: true }),
+      });
+      const json = await res.json();
+      if (!res.ok) throw new Error(json.error || "Sıfırlanamadı.");
+      const saved = json.data as OutreachData;
+      setData(saved);
+      setTemplatesDraft(saved.templates.map((t) => ({ ...t })));
+      const updatedActive = saved.templates.find((t) => t.id === selectedTemplateId);
+      if (updatedActive) {
+        setSubjectDraft(updatedActive.subject);
+        setBodyDraft(updatedActive.body);
+      }
+      showToast("ok", "Tüm 11 şablon spam-dostu güncel varsayılana sıfırlandı!");
+    } catch (err) {
+      showToast("err", err instanceof Error ? err.message : "Sıfırlama hatası.");
+    } finally {
+      setSavingSettings(false);
+    }
+  };
+
   const handleSendTest = async () => {
     if (!data || !selectedTemplate) return;
+    const cleanTestEmail = testEmail.trim();
+    if (!EMAIL_REGEX.test(cleanTestEmail)) {
+      showToast("err", "Lütfen geçerli bir test e-posta adresi yazın.");
+      return;
+    }
     setSendingTest(true);
     try {
       const res = await fetch("/api/admin/outreach/send", {
@@ -403,7 +469,7 @@ export function OutreachTab({
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           isTest: true,
-          email: data.settings.replyTo,
+          email: cleanTestEmail,
           company: company || "Örnek Makine A.Ş.",
           contactName,
           city,
@@ -840,6 +906,25 @@ export function OutreachTab({
             <span>
               Yerel test modundasınız (`RESEND_API_KEY` yerel ortamda yok). Canlı Vercel sunucusunda mailler doğrudan Resend ile gerçek alıcılara gider.
             </span>
+          </div>
+        )}
+
+        {!data.settings.replyTo.toLowerCase().endsWith("@beratsirma.com.tr") && (
+          <div className="mt-4 rounded-xl bg-red-500/10 border border-red-500/35 px-3.5 py-2.5 text-xs text-red-200 flex flex-wrap items-center justify-between gap-2">
+            <div className="flex items-center gap-2">
+              <AlertCircle className="w-4 h-4 shrink-0 text-red-300" />
+              <span>
+                <strong>Spam Uyarısı:</strong> Yanıt adresi (<code>{data.settings.replyTo}</code>) farklı bir domainde. ImprovMX yönlendirmesini kurduktan sonra <code>iletisim@beratsirma.com.tr</code> yapmanız Gelen Kutusu oranını ciddi artırır.
+              </span>
+            </div>
+            <button
+              type="button"
+              onClick={handleFixReplyToSameDomain}
+              disabled={savingSettings}
+              className="px-3 py-1.5 rounded-full bg-red-500/20 hover:bg-red-500/30 border border-red-400/40 text-red-100 font-semibold cursor-pointer shrink-0"
+            >
+              iletisim@beratsirma.com.tr Yap
+            </button>
           </div>
         )}
       </div>
@@ -1300,7 +1385,7 @@ export function OutreachTab({
                     <span>Patronun Göreceği Canlı Önizleme</span>
                   </div>
                   <span className="text-[10px] font-mono uppercase px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
-                    Spam Dostu Sade Format
+                    Saf Düz Metin (HTML Yok)
                   </span>
                 </div>
 
@@ -1331,27 +1416,37 @@ export function OutreachTab({
               </div>
 
               {/* Action Buttons */}
-              <div className="flex flex-wrap items-center justify-between gap-2.5 pt-2 border-t border-white/10">
-                <button
-                  type="button"
-                  onClick={handleSendTest}
-                  disabled={sendingTest || sending || batchRunning}
-                  className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full border border-white/15 bg-white/[0.04] hover:border-[#C49A52] text-xs font-medium text-[#E5E7EB] disabled:opacity-50 cursor-pointer"
-                >
-                  {sendingTest ? (
-                    <Loader2 className="w-3.5 h-3.5 animate-spin" />
-                  ) : (
-                    <Mail className="w-3.5 h-3.5" />
-                  )}
-                  <span>Kendime Test Maili At</span>
-                </button>
+              <div className="space-y-2.5 pt-2 border-t border-white/10">
+                <div className="flex flex-wrap items-center gap-2">
+                  <input
+                    type="email"
+                    value={testEmail}
+                    onChange={(e) => setTestEmail(e.target.value)}
+                    placeholder="Test adresi (Gmail veya Hotmail)"
+                    className="flex-1 min-w-[190px] rounded-full bg-[#0A0C0F] border border-white/12 px-3.5 py-2 text-xs text-[#F4F3EF] placeholder:text-[#5F6775] focus:outline-none focus:border-[#C49A52]"
+                  />
+                  <button
+                    type="button"
+                    onClick={handleSendTest}
+                    disabled={sendingTest || sending || batchRunning}
+                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-white/15 bg-white/[0.04] hover:border-[#C49A52] text-xs font-medium text-[#E5E7EB] disabled:opacity-50 cursor-pointer shrink-0"
+                  >
+                    {sendingTest ? (
+                      <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                    ) : (
+                      <Mail className="w-3.5 h-3.5" />
+                    )}
+                    <span>Test Maili At</span>
+                  </button>
+                </div>
 
+                <div className="flex justify-end">
                 {composeMode === "single" ? (
                   <button
                     type="button"
                     onClick={handleSendSingle}
                     disabled={sending || sendingTest}
-                    className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-[#C49A52] text-[#0A0C0F] font-semibold text-xs sm:text-sm hover:bg-[#DFBE82] disabled:opacity-50 transition-colors cursor-pointer"
+                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-full bg-[#C49A52] text-[#0A0C0F] font-semibold text-xs sm:text-sm hover:bg-[#DFBE82] disabled:opacity-50 transition-colors cursor-pointer"
                   >
                     {sending ? (
                       <Loader2 className="w-4 h-4 animate-spin" />
@@ -1365,7 +1460,7 @@ export function OutreachTab({
                     type="button"
                     onClick={handleSendBatch}
                     disabled={batchRunning || validBatchRows.length === 0}
-                    className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-[#C49A52] text-[#0A0C0F] font-semibold text-xs sm:text-sm hover:bg-[#DFBE82] disabled:opacity-50 transition-colors cursor-pointer"
+                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-full bg-[#C49A52] text-[#0A0C0F] font-semibold text-xs sm:text-sm hover:bg-[#DFBE82] disabled:opacity-50 transition-colors cursor-pointer"
                   >
                     {batchRunning ? (
                       <Loader2 className="w-4 h-4 animate-spin" />
@@ -1377,6 +1472,7 @@ export function OutreachTab({
                     </span>
                   </button>
                 )}
+                </div>
               </div>
             </div>
           </div>
@@ -1776,14 +1872,25 @@ export function OutreachTab({
                 11 Sektör &amp; Takip Şablonunu Düzenle
               </h3>
               {editingTemplate && (
-                <button
-                  type="button"
-                  onClick={() => handleResetTemplate(editingTemplate.id)}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-white/12 text-xs text-[#A7AEBA] hover:text-amber-300 cursor-pointer"
-                >
-                  <RotateCcw className="w-3.5 h-3.5" />
-                  <span>Bu Şablonu Varsayılana Döndür</span>
-                </button>
+                <div className="flex flex-wrap items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={handleResetAllTemplates}
+                    disabled={savingSettings}
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-white/12 text-xs text-[#DFBE82] hover:border-[#C49A52] cursor-pointer"
+                  >
+                    <RefreshCw className="w-3.5 h-3.5" />
+                    <span>Tümünü Temiz Varsayılana Güncelle</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => handleResetTemplate(editingTemplate.id)}
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-white/12 text-xs text-[#A7AEBA] hover:text-amber-300 cursor-pointer"
+                  >
+                    <RotateCcw className="w-3.5 h-3.5" />
+                    <span>Bu Şablonu Sıfırla</span>
+                  </button>
+                </div>
               )}
             </div>
 

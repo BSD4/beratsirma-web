@@ -7,7 +7,7 @@ import type {
 
 export const DEFAULT_OUTREACH_SETTINGS: OutreachSettings = {
   senderName: "Berat Sırma",
-  replyTo: "sirma_berat@hotmail.com",
+  replyTo: "iletisim@beratsirma.com.tr",
   dailyLimit: 20,
   followUpDays: 3,
 };
@@ -52,7 +52,7 @@ export const DEFAULT_OUTREACH_TEMPLATES: OutreachTemplate[] = [
     servicesSummary:
       "Fabrika tanıtım filmi · Sosyal medya & reklam · E-katalog · Google Ads & SEO · Web sitesi",
     utmCampaign: "ky_sanayi",
-    subject: "{{Firma Adı}} — dijital vitrin, sosyal medya ve Google görünürlüğü",
+    subject: "{{Firma Adı}} dijital vitrin ve sosyal medya hakkında",
     body: `{{Hitap}},
 
 {{Firma Adı}}'nın üretim ve faaliyet alanını inceledim. {{Şehir}} bölgesinde sahada çok güçlü üretim yapan firmaların büyük bir kısmı, dijital vitrinleri (sosyal medya, Google sıralaması, ürün/fabrika videoları ve katalogları) aynı güçte olmadığı için potansiyel yurt içi ve yurt dışı alıcıları rakiplerine kaptırabiliyor.
@@ -61,8 +61,7 @@ export const DEFAULT_OUTREACH_TEMPLATES: OutreachTemplate[] = [
 
 Ben Berat Sırma. {{Şehir}} ve çevresindeki KOBİ'lere yerinde çekim ve yüz yüze destekle; fabrika/üretim tanıtım filmleri, düzenli sosyal medya yönetimi ve reklamları, baskıya ve dijitale hazır e-kataloglar, Google Ads & SEO çalışmaları ve hızlı kurumsal web sitelerini tek elden sunuyorum.
 
-Daha önce CNC Hospital, Atiker Weld, Adus Robweld, Ressam Metal ve Linda Machine gibi sanayi ve makine markalarıyla çalıştım. Seçili işlerimi buradan inceleyebilirsiniz:
-https://www.beratsirma.com.tr/projeler?utm_source=email&utm_medium=b2b&utm_campaign=ky_sanayi
+Daha önce CNC Hospital, Atiker Weld, Adus Robweld, Ressam Metal ve Linda Machine gibi sanayi ve makine markalarıyla çalıştım. Seçili işlerimi www.beratsirma.com.tr/projeler adresinden inceleyebilirsiniz.
 
 Uygun olduğunuz bir gün 10 dakikalık kısa bir görüşmede (veya dilerseniz tesisinizde kahve eşliğinde) {{Firma Adı}} için neler yapabileceğimizi paylaşmak isterim. Bu maile kısa bir yanıt dönmeniz yeterli.
 
@@ -70,8 +69,7 @@ Uygun olduğunuz bir gün 10 dakikalık kısa bir görüşmede (veya dilerseniz 
 
 Berat Sırma
 Dijital Pazarlama, Sosyal Medya, Prodüksiyon & Web
-Tel / WhatsApp: 0539 731 5397
-www.beratsirma.com.tr`,
+Tel / WhatsApp: 0539 731 5397`,
   },
   {
     id: "insaat",
@@ -82,7 +80,7 @@ www.beratsirma.com.tr`,
     servicesSummary:
       "Sosyal medya & lead reklamları · Proje/drone tanıtım filmi · Katalog/broşür · Google Ads & Web",
     utmCampaign: "ky_insaat",
-    subject: "{{Firma Adı}} projeleri için sosyal medya, çekim ve dijital reklam",
+    subject: "{{Firma Adı}} projeleri için sosyal medya ve çekim hakkında",
     body: `{{Hitap}},
 
 {{Firma Adı}}'nın {{Şehir}} bölgesindeki çalışmalarını inceledim. İnşaat ve yapı sektöründe hem alıcıların hem de kurumsal müşterilerin güvenini kazanmanın en hızlı yolu; projeleri güçlü fotoğraf/video çekimleri, düzenli sosyal medya yönetimi ve doğru hedeflenmiş Instagram & Google reklamlarıyla vitrine çıkarmak oluyor.
@@ -91,8 +89,7 @@ www.beratsirma.com.tr`,
 
 Ben Berat Sırma. {{Şehir}} hattında yerinde çekim avantajıyla; sosyal medya yönetimi ve potansiyel müşteri (lead) reklamları, proje/şantiye tanıtım videoları, baskıya hazır proje katalog ve broşürleri ile hızlı kurumsal web sitelerini tek muhatap olarak yürütüyorum.
 
-Beyruha İnşaat, Özoğulları İnşaat, Pınarbaşı Hafriyat ve Şarlak Yapı & Enerji gibi sektör markalarıyla yaptığım çalışmalardan örnekleri buradan görebilirsiniz:
-https://www.beratsirma.com.tr/?utm_source=email&utm_medium=b2b&utm_campaign=ky_insaat
+Beyruha İnşaat, Özoğulları İnşaat, Pınarbaşı Hafriyat ve Şarlak Yapı & Enerji gibi sektör markalarıyla yaptığım çalışmalardan örnekleri www.beratsirma.com.tr adresinden görebilirsiniz.
 
 Uygun olduğunuz bir gün 10 dakikalık kısa bir ön görüşmede {{Firma Adı}}'nın mevcut veya yeni projeleri için neler kurgulayabileceğimizi konuşmak isterim. Bu maile yanıt dönmeniz veya WhatsApp'tan yazmanız yeterli.
 
@@ -100,8 +97,7 @@ Uygun olduğunuz bir gün 10 dakikalık kısa bir ön görüşmede {{Firma Adı}
 
 Berat Sırma
 Dijital Pazarlama, Sosyal Medya, Prodüksiyon & Web
-Tel / WhatsApp: 0539 731 5397
-www.beratsirma.com.tr`,
+Tel / WhatsApp: 0539 731 5397`,
   },
   {
     id: "otomotiv",
@@ -112,7 +108,7 @@ www.beratsirma.com.tr`,
     servicesSummary:
       "Dinamik Reels & araç çekimi · Sosyal medya & Meta/Google lokal reklam · Kampanya tasarımları",
     utmCampaign: "ky_otomotiv",
-    subject: "{{Firma Adı}} için otomotiv Reels, sosyal medya ve Google reklamları",
+    subject: "{{Firma Adı}} için otomotiv Reels ve sosyal medya hakkında",
     body: `{{Hitap}},
 
 {{Firma Adı}}'nın dijital kanallarını inceledim. Otomotiv, servis ve yedek parça tarafında müşterilerin büyük kısmı karar vermeden önce hem Google'da arama yapıyor hem de firmanın Instagram sayfasındaki gerçek araç/servis videolarına bakıyor.
@@ -121,8 +117,7 @@ www.beratsirma.com.tr`,
 
 Ben Berat Sırma. {{Şehir}} bölgesinde yerinde çekim yaparak; dikkat çeken araç ve servis Reels videoları, düzenli sosyal medya yönetimi, doğrudan telefon ve WhatsApp talebi getiren Instagram & Google reklamları ile kampanya tasarımlarını tek elden yönetiyorum.
 
-Erdeğer Otomotiv (Renault, Dacia, Ford, Renew) ve Efay Otomotiv başta olmak üzere otomotiv tarafında ürettiğim video ve reklam işlerini buradan inceleyebilirsiniz:
-https://www.beratsirma.com.tr/?utm_source=email&utm_medium=b2b&utm_campaign=ky_otomotiv
+Erdeğer Otomotiv (Renault, Dacia, Ford, Renew) ve Efay Otomotiv başta olmak üzere otomotiv tarafında ürettiğim video ve reklam işlerini www.beratsirma.com.tr adresinden inceleyebilirsiniz.
 
 Dilerseniz {{Firma Adı}} için 10 dakikalık kısa bir görüşmede hem rakiplerinize göre yakalayabileceğiniz fırsatları hem de çalışma modelimi paylaşayım. Bu maile kısa bir yanıt dönmeniz yeterli.
 
@@ -130,8 +125,7 @@ Dilerseniz {{Firma Adı}} için 10 dakikalık kısa bir görüşmede hem rakiple
 
 Berat Sırma
 Dijital Pazarlama, Sosyal Medya, Prodüksiyon & Web
-Tel / WhatsApp: 0539 731 5397
-www.beratsirma.com.tr`,
+Tel / WhatsApp: 0539 731 5397`,
   },
   {
     id: "denizcilik",
@@ -142,7 +136,7 @@ www.beratsirma.com.tr`,
     servicesSummary:
       "Sosyal medya & reklam · Tekne/tesis tanıtım filmi · Çok dilli web · E-katalog · Google görünürlüğü",
     utmCampaign: "ky_denizcilik",
-    subject: "{{Firma Adı}} için tekne/tesis çekimi, sosyal medya ve dijital vitrin",
+    subject: "{{Firma Adı}} tekne/tesis çekimi ve sosyal medya hakkında",
     body: `{{Hitap}},
 
 {{Firma Adı}}'nın denizcilik alanındaki çalışmalarını inceledim. Özellikle {{Şehir}} hattında küçük tekne üreticilerinden tersane ve denizcilik/lojistik firmalarına kadar birçok güçlü işletme, üretim kalitesini sosyal medyada, videolarda ve Google'da yeterince görünür kılamadığı için hem yurt içi hem yurt dışı alıcılara ulaşmakta fırsat kaçırabiliyor.
@@ -151,8 +145,7 @@ www.beratsirma.com.tr`,
 
 Ben Berat Sırma. Bölgenizde yerinde çekim imkânıyla; tekne, ürün ve tesis tanıtım filmleri, düzenli sosyal medya yönetimi ve hedefe yönelik Instagram/Google reklamları, dijital e-kataloglar ve çok dilli hızlı kurumsal web sitelerini tek elden hazırlıyorum.
 
-Sanayi ve kurumsal markalarla yürüttüğüm 1000'in üzerindeki video, tasarım ve web çalışmasından seçkileri buradan inceleyebilirsiniz:
-https://www.beratsirma.com.tr/projeler?utm_source=email&utm_medium=b2b&utm_campaign=ky_denizcilik
+Sanayi ve kurumsal markalarla yürüttüğüm video, tasarım ve web çalışmalarından seçkileri www.beratsirma.com.tr/projeler adresinden inceleyebilirsiniz.
 
 Uygun olduğunuz bir gün 10 dakikalık kısa bir görüşmede {{Firma Adı}}'nın dijital vitrinini ve sosyal medya tarafını nasıl güçlendirebileceğimizi konuşmak isterim.
 
@@ -160,8 +153,7 @@ Saygılarımla,
 
 Berat Sırma
 Dijital Pazarlama, Sosyal Medya, Prodüksiyon & Web
-Tel / WhatsApp: 0539 731 5397
-www.beratsirma.com.tr`,
+Tel / WhatsApp: 0539 731 5397`,
   },
   {
     id: "mobilya",
@@ -172,7 +164,7 @@ www.beratsirma.com.tr`,
     servicesSummary:
       "Sosyal medya & WhatsApp reklamı · Yerinde showroom/ürün çekimi · Dijital katalog · Web sitesi",
     utmCampaign: "ky_mobilya",
-    subject: "{{Firma Adı}} showroom çekimleri, sosyal medya ve teklif reklamları",
+    subject: "{{Firma Adı}} showroom çekimleri ve sosyal medya hakkında",
     body: `{{Hitap}},
 
 {{Firma Adı}}'nın ürün ve tasarımlarını inceledim. Mobilya, mutfak ve dekorasyon sektöründe müşteriyi mağazaya getiren ya da WhatsApp'tan teklif isteten en büyük unsur; ürünlerin kaliteli fotoğraf/Reels çekimleriyle düzenli bir sosyal medya vitrininde sunulması ve doğru lokal reklamlarla hedef kitleye ulaşması oluyor.
@@ -181,8 +173,7 @@ www.beratsirma.com.tr`,
 
 Ben Berat Sırma. {{Şehir}} bölgesinde showroom veya uygulama alanınızda yerinde çekim yaparak; sosyal medya yönetimi, doğrudan WhatsApp/telefon talebi getiren Instagram & Google reklamları, şık dijital ürün katalogları ve kurumsal web sitesi süreçlerini tek elden yürütüyorum.
 
-Güncel tasarım, video ve reklam çalışmalarımı buradan inceleyebilirsiniz:
-https://www.beratsirma.com.tr/?utm_source=email&utm_medium=b2b&utm_campaign=ky_mobilya
+Güncel tasarım, video ve reklam çalışmalarımı www.beratsirma.com.tr adresinden inceleyebilirsiniz.
 
 Uygun olduğunuz bir gün 10 dakikalık kısa bir ön görüşmede {{Firma Adı}} için satış ve teklif trafiğini artıracak adımları paylaşmak isterim. Bu maile kısa bir yanıt dönmeniz yeterli.
 
@@ -190,8 +181,7 @@ Uygun olduğunuz bir gün 10 dakikalık kısa bir ön görüşmede {{Firma Adı}
 
 Berat Sırma
 Dijital Pazarlama, Sosyal Medya, Prodüksiyon & Web
-Tel / WhatsApp: 0539 731 5397
-www.beratsirma.com.tr`,
+Tel / WhatsApp: 0539 731 5397`,
   },
   {
     id: "saglik",
@@ -202,7 +192,7 @@ www.beratsirma.com.tr`,
     servicesSummary:
       "Sosyal medya & klinik Reels · WhatsApp randevu reklamları · Google Haritalar/Ads · WhatsApp AI",
     utmCampaign: "ky_saglik",
-    subject: "{{Firma Adı}} için randevu odaklı sosyal medya, Reels ve Google görünürlüğü",
+    subject: "{{Firma Adı}} için sosyal medya, Reels ve Google görünürlüğü",
     body: `{{Hitap}},
 
 {{Firma Adı}}'nın dijital görünürlüğünü inceledim. Sağlık, diş kliniği ve güzellik merkezlerinde danışanlar randevu almadan önce Google sonuçlarına ve Instagram'daki klinik videolarına bakarak güven duyduğu merkeze yöneliyor.
@@ -211,8 +201,7 @@ www.beratsirma.com.tr`,
 
 Ben Berat Sırma. {{Şehir}} bölgesinde yerinde çekimle; güven veren klinik ve hizmet Reels videoları, düzenli sosyal medya yönetimi, doğrudan randevu getiren Instagram & Google reklamları ve gelen mesajlara anında yanıt veren WhatsApp otomasyon sistemlerini tek elden kuruyorum.
 
-Hizmet kapsamımı ve güncel referanslarımı buradan inceleyebilirsiniz:
-https://www.beratsirma.com.tr/?utm_source=email&utm_medium=b2b&utm_campaign=ky_saglik
+Hizmet kapsamımı ve güncel referanslarımı www.beratsirma.com.tr adresinden inceleyebilirsiniz.
 
 Uygun bir zamanınızda 10 dakikalık kısa bir görüşmede {{Firma Adı}} için aylık randevu akışını nasıl düzenli hale getirebileceğimizi konuşmak isterim.
 
@@ -220,8 +209,7 @@ Uygun bir zamanınızda 10 dakikalık kısa bir görüşmede {{Firma Adı}} içi
 
 Berat Sırma
 Dijital Pazarlama, Sosyal Medya, Prodüksiyon & Web
-Tel / WhatsApp: 0539 731 5397
-www.beratsirma.com.tr`,
+Tel / WhatsApp: 0539 731 5397`,
   },
   {
     id: "gida",
@@ -232,7 +220,7 @@ www.beratsirma.com.tr`,
     servicesSummary:
       "Dijital menü (QR) · Elektronik sipariş sistemi · Mekan/ürün çekimi · Sosyal medya & lokal reklam",
     utmCampaign: "ky_gida",
-    subject: "{{Firma Adı}} için dijital menü, elektronik sipariş ve sosyal medya çekimleri",
+    subject: "{{Firma Adı}} için dijital menü, elektronik sipariş ve çekimler",
     body: `{{Hitap}},
 
 {{Firma Adı}}'nı inceledim. Gıda, kafe ve restoran işletmelerinde hem müşteri deneyimini hızlandırmak hem de masa/paket cirosunu artırmak için; hızlı açılan bir dijital (QR) menü, komisyonsuz elektronik sipariş altyapısı ve iştah açan sosyal medya/Reels çekimleri büyük fark yaratıyor.
@@ -241,8 +229,7 @@ www.beratsirma.com.tr`,
 
 Ben Berat Sırma. {{Şehir}} bölgesinde mekanınızda yerinde fotoğraf ve Reels çekimi yaparak; dijital menü ve elektronik sipariş sistemi kurulumu, düzenli sosyal medya yönetimi, bölge bazlı Instagram & Google reklamları ile ambalaj/menü tasarımlarını tek elden sunuyorum.
 
-Coffee Mania, Chicksos ve Atıcı Lokum gibi gıda/mekan markalarıyla yaptığım işleri ve diğer çalışmalarımı buradan görebilirsiniz:
-https://www.beratsirma.com.tr/?utm_source=email&utm_medium=b2b&utm_campaign=ky_gida
+Coffee Mania, Chicksos ve Atıcı Lokum gibi gıda/mekan markalarıyla yaptığım işleri ve diğer çalışmalarımı www.beratsirma.com.tr adresinden görebilirsiniz.
 
 Uygun olduğunuz bir gün 10 dakikalık kısa bir görüşmede {{Firma Adı}} için dijital menü, elektronik sipariş ve sosyal medya tarafında neler yapabileceğimizi konuşmak isterim.
 
@@ -250,8 +237,7 @@ Uygun olduğunuz bir gün 10 dakikalık kısa bir görüşmede {{Firma Adı}} i�
 
 Berat Sırma
 Dijital Pazarlama, Sosyal Medya, Prodüksiyon & Web
-Tel / WhatsApp: 0539 731 5397
-www.beratsirma.com.tr`,
+Tel / WhatsApp: 0539 731 5397`,
   },
   {
     id: "eticaret",
@@ -262,7 +248,7 @@ www.beratsirma.com.tr`,
     servicesSummary:
       "E-ticaret & kurumsal web sitesi · Ürün fotoğraf/video · Ambalaj tasarımı · Satış reklamları",
     utmCampaign: "ky_eticaret",
-    subject: "{{Firma Adı}} için e-ticaret, kurumsal web sitesi ve satış odaklı çekimler",
+    subject: "{{Firma Adı}} için e-ticaret, kurumsal web sitesi ve çekimler",
     body: `{{Hitap}},
 
 {{Firma Adı}}'nın ürün grubunu ve dijital kanallarını inceledim. Ürün satan işletmelerde satışın önündeki en büyük engel genellikle; yavaş veya güven vermeyen web sitesi, ürünün kalitesini tam yansıtmayan görseller ve birbirinden kopuk yürütülen reklam süreçleri oluyor.
@@ -271,8 +257,7 @@ www.beratsirma.com.tr`,
 
 Ben Berat Sırma. {{Şehir}} bölgesindeki işletmeler için e-ticaret sitesi ve kurumsal web sitesi kurulumu, profesyonel ürün fotoğraf/video çekimi, ambalaj & etiket tasarımı, Instagram/Google satış reklamları ve WhatsApp sipariş otomasyonunu tek elden yürütüyorum.
 
-Konkap, ÇZ Yerli Üretim, Bacco ve Monofi gibi markalarla gerçekleştirdiğim web, ambalaj ve reklam işlerini buradan inceleyebilirsiniz:
-https://www.beratsirma.com.tr/?utm_source=email&utm_medium=b2b&utm_campaign=ky_eticaret
+Konkap, ÇZ Yerli Üretim, Bacco ve Monofi gibi markalarla gerçekleştirdiğim web, ambalaj ve reklam işlerini www.beratsirma.com.tr adresinden inceleyebilirsiniz.
 
 Uygun olduğunuz bir gün 10 dakikalık kısa bir görüşmede {{Firma Adı}}'nın online satış ve web tarafında neler geliştirebileceğimizi paylaşmak isterim. Bu maile yanıt dönmeniz yeterli.
 
@@ -280,8 +265,7 @@ Uygun olduğunuz bir gün 10 dakikalık kısa bir görüşmede {{Firma Adı}}'n�
 
 Berat Sırma
 Dijital Pazarlama, Sosyal Medya, Prodüksiyon & Web
-Tel / WhatsApp: 0539 731 5397
-www.beratsirma.com.tr`,
+Tel / WhatsApp: 0539 731 5397`,
   },
   {
     id: "sigorta",
@@ -292,17 +276,16 @@ www.beratsirma.com.tr`,
     servicesSummary:
       "Google Ads (arama reklamları) · Sosyal medya & Meta teklif reklamları · Kurumsal kimlik & web",
     utmCampaign: "ky_sigorta",
-    subject: "{{Firma Adı}} için Google Ads ve teklif odaklı dijital reklam yönetimi",
+    subject: "{{Firma Adı}} için Google Ads ve teklif reklamları hakkında",
     body: `{{Hitap}},
 
-{{Firma Adı}}'nın dijital görünürlüğünü inceledim. Sigorta, emlak ve kurumsal hizmet sektörlerinde en sıcak müşteriler, tam o an Google'da arama yapan ("kasko teklifi", "iş güvenliği", "bölge + hizmet") kişilerden çıkıyor. Doğru kurulmuş bir Google Ads kampanyası ve güven veren bir web/sosyal medya vitrini birleştiğinde boşa giden tıklamalar azalıyor, doğrudan teklif talepleri artıyor.
+{{Firma Adı}}'nın dijital görünürlüğünü inceledim. Sigorta, emlak ve kurumsal hizmet sektörlerinde en sıcak müşteriler, tam o an Google'da arama yapan kişilerden çıkıyor. Doğru kurulmuş bir Google Ads kampanyası ve güven veren bir web/sosyal medya vitrini birleştiğinde boşa giden tıklamalar azalıyor, doğrudan teklif talepleri artıyor.
 
 {{Özel Not}}
 
 Ben Berat Sırma. İstatistik temelli yaklaşımımla {{Şehir}} bölgesindeki firmalar için Google Ads yönetimi, sosyal medya ve teklif toplama reklamları, kurumsal kimlik ve dönüşüm odaklı web sitesi süreçlerini şeffaf aylık raporlamayla tek elden yönetiyorum.
 
-Erdeğer Sigorta ve Eylül Sigorta başta olmak üzere hizmet sektöründeki çalışmalarımı buradan inceleyebilirsiniz:
-https://www.beratsirma.com.tr/?utm_source=email&utm_medium=b2b&utm_campaign=ky_sigorta
+Erdeğer Sigorta ve Eylül Sigorta başta olmak üzere hizmet sektöründeki çalışmalarımı www.beratsirma.com.tr adresinden inceleyebilirsiniz.
 
 Dilerseniz {{Firma Adı}} için 10 dakikalık kısa bir görüşmede Google Ads ve dijital müşteri kazanımı tarafındaki fırsatları paylaşabilirim. Bu maile kısa bir yanıt dönmeniz yeterli.
 
@@ -310,8 +293,7 @@ Dilerseniz {{Firma Adı}} için 10 dakikalık kısa bir görüşmede Google Ads 
 
 Berat Sırma
 Dijital Pazarlama, Google Ads, Tasarım & Web
-Tel / WhatsApp: 0539 731 5397
-www.beratsirma.com.tr`,
+Tel / WhatsApp: 0539 731 5397`,
   },
   {
     id: "genel_kobi",
@@ -322,7 +304,7 @@ www.beratsirma.com.tr`,
     servicesSummary:
       "Sosyal medya · Google Ads & SEO · Fotoğraf/video çekimi · Grafik/katalog · Web & E-ticaret",
     utmCampaign: "ky_genel_kobi",
-    subject: "{{Firma Adı}} için tek elden dijital pazarlama, çekim ve web yönetimi",
+    subject: "{{Firma Adı}} dijital pazarlama ve görsel süreçleri hakkında",
     body: `{{Hitap}},
 
 {{Firma Adı}}'nın çalışmalarını inceledim. {{Şehir}} bölgesindeki birçok işletmenin yaşadığı en büyük zaman kaybı; sosyal medya reklamları için ayrı, Google reklamları için ayrı, fotoğraf/video çekimi veya tasarım/web işleri için ayrı kişilerle uğraşmak oluyor.
@@ -331,8 +313,7 @@ www.beratsirma.com.tr`,
 
 Ben Berat Sırma. İstatistik temelli yaklaşımımla firmaların sosyal medya yönetimi ve reklamları, Google Ads & SEO, yerinde ürün fotoğraf-video ve tanıtım filmi çekimi, grafik tasarım/katalog ve kurumsal web sitesi/e-ticaret süreçlerini tek muhatap olarak yönetiyorum.
 
-Şimdiye kadar otomotiv, sanayi, inşaat, gıda ve sigorta sektörlerinden 50'den fazla marka için 1000'in üzerinde çalışma yürüttüm. Seçili işlerimi buradan inceleyebilirsiniz:
-https://www.beratsirma.com.tr/?utm_source=email&utm_medium=b2b&utm_campaign=ky_genel_kobi
+Şimdiye kadar otomotiv, sanayi, inşaat, gıda ve sigorta sektörlerinden 50'den fazla marka ile çalıştım. Seçili işlerimi www.beratsirma.com.tr adresinden inceleyebilirsiniz.
 
 Uygun olduğunuz bir gün 10 dakikalık kısa bir ön görüşmede {{Firma Adı}} için neler yapabileceğimizi konuşmak isterim. Bu maile kısa bir yanıt dönmeniz veya WhatsApp'tan yazmanız yeterli.
 
@@ -340,8 +321,7 @@ Uygun olduğunuz bir gün 10 dakikalık kısa bir ön görüşmede {{Firma Adı}
 
 Berat Sırma
 Dijital Pazarlama, Sosyal Medya, Prodüksiyon & Web
-Tel / WhatsApp: 0539 731 5397
-www.beratsirma.com.tr`,
+Tel / WhatsApp: 0539 731 5397`,
   },
   {
     id: "followup",
@@ -357,8 +337,7 @@ www.beratsirma.com.tr`,
 
 Geçen günlerde {{Firma Adı}}'nın dijital reklam, sosyal medya, çekim ve web süreçlerini {{Şehir}} bölgesinde tek elden yönetme konusunda kısa bir mail iletmiştim; yoğunlukta gözden kaçmış olabilir diye nazikçe hatırlatmak istedim.
 
-Güncel portfolyo ve referanslarıma buradan 1 dakikada göz atabilirsiniz:
-https://www.beratsirma.com.tr/?utm_source=email&utm_medium=b2b&utm_campaign=ky_followup
+Güncel portfolyo ve referanslarıma www.beratsirma.com.tr adresinden göz atabilirsiniz.
 
 Bu dönem böyle bir ihtiyacınız yoksa tek satırla bildirmeniz yeterli, bir daha rahatsız etmem. Görüşmek isterseniz telefon veya WhatsApp üzerinden de her zaman ulaşabilirsiniz.
 

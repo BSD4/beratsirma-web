@@ -35,37 +35,6 @@ function resolveFromEmailAddress(): string {
   return (match ? match[1] : raw).trim();
 }
 
-function escapeHtml(value: string): string {
-  return value
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;")
-    .replace(/'/g, "&#39;");
-}
-
-function linkifyEscapedText(escaped: string): string {
-  return escaped.replace(
-    /(https?:\/\/[^\s<]+)/g,
-    '<a href="$1" style="color:#1d4ed8;text-decoration:underline;">$1</a>'
-  );
-}
-
-function plainTextToMinimalHtml(text: string): string {
-  const paragraphs = text
-    .replace(/\r\n/g, "\n")
-    .trim()
-    .split(/\n{2,}/)
-    .map((para) => {
-      const escaped = escapeHtml(para.trim());
-      const linked = linkifyEscapedText(escaped).replace(/\n/g, "<br/>");
-      return `<p style="margin:0 0 14px 0;">${linked}</p>`;
-    })
-    .join("");
-
-  return `<div style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-size:15px;line-height:1.62;color:#1f2937;max-width:620px;">${paragraphs}</div>`;
-}
-
 export async function POST(request: Request) {
   const authed = await isAdminAuthenticated();
   if (!authed) {
@@ -79,9 +48,10 @@ export async function POST(request: Request) {
 
     const isTest = Boolean(payload.isTest);
     const isFollowUp = Boolean(payload.followUpRecordId);
+    const fromEmailAddr = resolveFromEmailAddress();
 
     const targetEmail = (
-      isTest ? payload.email || data.settings.replyTo : payload.email || ""
+      isTest ? payload.email || "sirma_berat@hotmail.com" : payload.email || ""
     )
       .trim()
       .toLowerCase();
@@ -143,11 +113,8 @@ export async function POST(request: Request) {
       }
     }
 
-    const fromEmailAddr = resolveFromEmailAddress();
     const fromHeader = `${data.settings.senderName} <${fromEmailAddr}>`;
-    const replyTo = data.settings.replyTo || "sirma_berat@hotmail.com";
-    const finalSubject = isTest ? `[TEST] ${subject}` : subject;
-    const html = plainTextToMinimalHtml(bodyText);
+    const replyTo = (data.settings.replyTo || fromEmailAddr).trim();
 
     const apiKey = process.env.RESEND_API_KEY;
     let resendId: string | undefined;
@@ -159,17 +126,18 @@ export async function POST(request: Request) {
         from: fromHeader,
         to: targetEmail,
         replyTo,
-        subject: finalSubject,
+        subject,
+        mode: "plain-text-only",
       });
     } else {
       const resend = new Resend(apiKey);
+      // Pure plain-text email (no HTML/CSS/tracking links) for maximum B2B Inbox placement
       const { data: sendRes, error } = await resend.emails.send({
         from: fromHeader,
         to: [targetEmail],
         replyTo,
-        subject: finalSubject,
+        subject,
         text: bodyText,
-        html,
       });
 
       if (error) {
@@ -193,7 +161,7 @@ export async function POST(request: Request) {
         sentToday,
         message: previewMode
           ? `Test maili yerel önizleme modunda işlendi (canlı sunucuda ${targetEmail} adresine gider).`
-          : `Test maili ${targetEmail} adresine gönderildi! Gelen kutunuzu kontrol edin.`,
+          : `Saf düz metin test maili ${targetEmail} adresine gönderildi!`,
       });
     }
 
