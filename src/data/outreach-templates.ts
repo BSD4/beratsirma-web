@@ -7,7 +7,7 @@ import type {
 
 export const DEFAULT_OUTREACH_SETTINGS: OutreachSettings = {
   senderName: "Berat Sırma",
-  replyTo: "iletisim@beratsirma.com.tr",
+  replyTo: "berat@beratsirma.com.tr",
   dailyLimit: 20,
   followUpDays: 3,
 };

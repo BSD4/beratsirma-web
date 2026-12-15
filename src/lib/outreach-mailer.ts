@@ -81,7 +81,12 @@ export async function sendOutreachEmail(
   args: SendOutreachEmailArgs
 ): Promise<SendOutreachEmailResult> {
   const info = getOutreachMailerInfo(args.senderName);
-  const replyTo = (args.replyTo || info.fromEmail).trim();
+  const cleanReplyTo = (args.replyTo || "").trim();
+  const useReplyTo =
+    cleanReplyTo &&
+    cleanReplyTo.toLowerCase() !== info.fromEmail.toLowerCase()
+      ? cleanReplyTo
+      : undefined;
 
   if (info.provider === "smtp") {
     const host = (process.env.SMTP_HOST || "").trim();
@@ -91,6 +96,7 @@ export async function sendOutreachEmail(
     const pass = (process.env.SMTP_PASS || "").replace(/\s+/g, "");
 
     const transporter = nodemailer.createTransport({
+      name: "beratsirma.com.tr",
       host,
       port,
       secure: port === 465,
@@ -103,7 +109,7 @@ export async function sendOutreachEmail(
     const sent = await transporter.sendMail({
       from: info.fromHeader,
       to: args.to,
-      replyTo,
+      ...(useReplyTo ? { replyTo: useReplyTo } : {}),
       subject: args.subject,
       text: args.text,
     });
@@ -121,7 +127,7 @@ export async function sendOutreachEmail(
     const { data: sendRes, error } = await resend.emails.send({
       from: info.fromHeader,
       to: [args.to],
-      replyTo,
+      ...(useReplyTo ? { replyTo: useReplyTo } : {}),
       subject: args.subject,
       text: args.text,
     });
@@ -143,7 +149,7 @@ export async function sendOutreachEmail(
   console.log("[B2B_OUTREACH_PREVIEW]", {
     from: info.fromHeader,
     to: args.to,
-    replyTo,
+    replyTo: useReplyTo || info.fromEmail,
     subject: args.subject,
     mode: "plain-text-only",
   });
