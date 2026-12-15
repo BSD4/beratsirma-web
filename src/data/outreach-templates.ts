@@ -55,7 +55,7 @@ export const DEFAULT_OUTREACH_TEMPLATES: OutreachTemplate[] = [
     subject: "{{Firma Adı}} dijital vitrin ve sosyal medya hakkında",
     body: `{{Hitap}},
 
-{{Firma Adı}}'nın üretim ve faaliyet alanını inceledim. {{Şehir}} bölgesinde sahada çok güçlü üretim yapan firmaların büyük bir kısmı, dijital vitrinleri (sosyal medya, Google sıralaması, ürün/fabrika videoları ve katalogları) aynı güçte olmadığı için potansiyel yurt içi ve yurt dışı alıcıları rakiplerine kaptırabiliyor.
+{{Firma Adı}} tarafındaki üretim ve faaliyet alanınızı inceledim. {{Şehir}} bölgesinde sahada çok güçlü üretim yapan firmaların büyük bir kısmı, dijital vitrinleri (sosyal medya, Google sıralaması, ürün/fabrika videoları ve katalogları) aynı güçte olmadığı için potansiyel yurt içi ve yurt dışı alıcıları rakiplerine kaptırabiliyor.
 
 {{Özel Not}}
 
@@ -83,7 +83,7 @@ Tel / WhatsApp: 0539 731 5397`,
     subject: "{{Firma Adı}} projeleri için sosyal medya ve çekim hakkında",
     body: `{{Hitap}},
 
-{{Firma Adı}}'nın {{Şehir}} bölgesindeki çalışmalarını inceledim. İnşaat ve yapı sektöründe hem alıcıların hem de kurumsal müşterilerin güvenini kazanmanın en hızlı yolu; projeleri güçlü fotoğraf/video çekimleri, düzenli sosyal medya yönetimi ve doğru hedeflenmiş Instagram & Google reklamlarıyla vitrine çıkarmak oluyor.
+{{Firma Adı}} olarak {{Şehir}} bölgesindeki çalışmalarınızı inceledim. İnşaat ve yapı sektöründe hem alıcıların hem de kurumsal müşterilerin güvenini kazanmanın en hızlı yolu; projeleri güçlü fotoğraf/video çekimleri, düzenli sosyal medya yönetimi ve doğru hedeflenmiş Instagram & Google reklamlarıyla vitrine çıkarmak oluyor.
 
 {{Özel Not}}
 
@@ -91,7 +91,7 @@ Ben Berat Sırma. {{Şehir}} hattında yerinde çekim avantajıyla; sosyal medya
 
 Beyruha İnşaat, Özoğulları İnşaat, Pınarbaşı Hafriyat ve Şarlak Yapı & Enerji gibi sektör markalarıyla yaptığım çalışmalardan örnekleri www.beratsirma.com.tr adresinden görebilirsiniz.
 
-Uygun olduğunuz bir gün 10 dakikalık kısa bir ön görüşmede {{Firma Adı}}'nın mevcut veya yeni projeleri için neler kurgulayabileceğimizi konuşmak isterim. Bu maile yanıt dönmeniz veya WhatsApp'tan yazmanız yeterli.
+Uygun olduğunuz bir gün 10 dakikalık kısa bir ön görüşmede {{Firma Adı}} projeleriniz için neler kurgulayabileceğimizi konuşmak isterim. Bu maile yanıt dönmeniz veya WhatsApp'tan yazmanız yeterli.
 
 İyi çalışmalar dilerim,
 
@@ -111,7 +111,7 @@ Tel / WhatsApp: 0539 731 5397`,
     subject: "{{Firma Adı}} için otomotiv Reels ve sosyal medya hakkında",
     body: `{{Hitap}},
 
-{{Firma Adı}}'nın dijital kanallarını inceledim. Otomotiv, servis ve yedek parça tarafında müşterilerin büyük kısmı karar vermeden önce hem Google'da arama yapıyor hem de firmanın Instagram sayfasındaki gerçek araç/servis videolarına bakıyor.
+{{Firma Adı}} dijital kanallarınızı inceledim. Otomotiv, servis ve yedek parça tarafında müşterilerin büyük kısmı karar vermeden önce hem Google'da arama yapıyor hem de firmanın Instagram sayfasındaki gerçek araç/servis videolarına bakıyor.
 
 {{Özel Not}}
 
@@ -139,7 +139,7 @@ Tel / WhatsApp: 0539 731 5397`,
     subject: "{{Firma Adı}} tekne/tesis çekimi ve sosyal medya hakkında",
     body: `{{Hitap}},
 
-{{Firma Adı}}'nın denizcilik alanındaki çalışmalarını inceledim. Özellikle {{Şehir}} hattında küçük tekne üreticilerinden tersane ve denizcilik/lojistik firmalarına kadar birçok güçlü işletme, üretim kalitesini sosyal medyada, videolarda ve Google'da yeterince görünür kılamadığı için hem yurt içi hem yurt dışı alıcılara ulaşmakta fırsat kaçırabiliyor.
+{{Firma Adı}} tarafındaki denizcilik çalışmalarınızı inceledim. Özellikle {{Şehir}} hattında küçük tekne üreticilerinden tersane ve denizcilik/lojistik firmalarına kadar birçok güçlü işletme, üretim kalitesini sosyal medyada, videolarda ve Google'da yeterince görünür kılamadığı için hem yurt içi hem yurt dışı alıcılara ulaşmakta fırsat kaçırabiliyor.
 
 {{Özel Not}}
 
@@ -147,7 +147,7 @@ Ben Berat Sırma. Bölgenizde yerinde çekim imkânıyla; tekne, ürün ve tesis
 
 Sanayi ve kurumsal markalarla yürüttüğüm video, tasarım ve web çalışmalarından seçkileri www.beratsirma.com.tr/projeler adresinden inceleyebilirsiniz.
 
-Uygun olduğunuz bir gün 10 dakikalık kısa bir görüşmede {{Firma Adı}}'nın dijital vitrinini ve sosyal medya tarafını nasıl güçlendirebileceğimizi konuşmak isterim.
+Uygun olduğunuz bir gün 10 dakikalık kısa bir görüşmede {{Firma Adı}} için dijital vitrini ve sosyal medya tarafını nasıl güçlendirebileceğimizi konuşmak isterim.
 
 Saygılarımla,
 
@@ -167,7 +167,7 @@ Tel / WhatsApp: 0539 731 5397`,
     subject: "{{Firma Adı}} showroom çekimleri ve sosyal medya hakkında",
     body: `{{Hitap}},
 
-{{Firma Adı}}'nın ürün ve tasarımlarını inceledim. Mobilya, mutfak ve dekorasyon sektöründe müşteriyi mağazaya getiren ya da WhatsApp'tan teklif isteten en büyük unsur; ürünlerin kaliteli fotoğraf/Reels çekimleriyle düzenli bir sosyal medya vitrininde sunulması ve doğru lokal reklamlarla hedef kitleye ulaşması oluyor.
+{{Firma Adı}} ürün ve tasarımlarınızı inceledim. Mobilya, mutfak ve dekorasyon sektöründe müşteriyi mağazaya getiren ya da WhatsApp'tan teklif isteten en büyük unsur; ürünlerin kaliteli fotoğraf/Reels çekimleriyle düzenli bir sosyal medya vitrininde sunulması ve doğru lokal reklamlarla hedef kitleye ulaşması oluyor.
 
 {{Özel Not}}
 
@@ -195,7 +195,7 @@ Tel / WhatsApp: 0539 731 5397`,
     subject: "{{Firma Adı}} için sosyal medya, Reels ve Google görünürlüğü",
     body: `{{Hitap}},
 
-{{Firma Adı}}'nın dijital görünürlüğünü inceledim. Sağlık, diş kliniği ve güzellik merkezlerinde danışanlar randevu almadan önce Google sonuçlarına ve Instagram'daki klinik videolarına bakarak güven duyduğu merkeze yöneliyor.
+{{Firma Adı}} dijital görünürlüğünüzü inceledim. Sağlık, diş kliniği ve güzellik merkezlerinde danışanlar randevu almadan önce Google sonuçlarına ve Instagram'daki klinik videolarına bakarak güven duyduğu merkeze yöneliyor.
 
 {{Özel Not}}
 
@@ -223,7 +223,7 @@ Tel / WhatsApp: 0539 731 5397`,
     subject: "{{Firma Adı}} için dijital menü, elektronik sipariş ve çekimler",
     body: `{{Hitap}},
 
-{{Firma Adı}}'nı inceledim. Gıda, kafe ve restoran işletmelerinde hem müşteri deneyimini hızlandırmak hem de masa/paket cirosunu artırmak için; hızlı açılan bir dijital (QR) menü, komisyonsuz elektronik sipariş altyapısı ve iştah açan sosyal medya/Reels çekimleri büyük fark yaratıyor.
+{{Firma Adı}} markanızı inceledim. Gıda, kafe ve restoran işletmelerinde hem müşteri deneyimini hızlandırmak hem de masa/paket cirosunu artırmak için; hızlı açılan bir dijital (QR) menü, komisyonsuz elektronik sipariş altyapısı ve iştah açan sosyal medya/Reels çekimleri büyük fark yaratıyor.
 
 {{Özel Not}}
 
@@ -251,7 +251,7 @@ Tel / WhatsApp: 0539 731 5397`,
     subject: "{{Firma Adı}} için e-ticaret, kurumsal web sitesi ve çekimler",
     body: `{{Hitap}},
 
-{{Firma Adı}}'nın ürün grubunu ve dijital kanallarını inceledim. Ürün satan işletmelerde satışın önündeki en büyük engel genellikle; yavaş veya güven vermeyen web sitesi, ürünün kalitesini tam yansıtmayan görseller ve birbirinden kopuk yürütülen reklam süreçleri oluyor.
+{{Firma Adı}} ürün grubunuzu ve dijital kanallarınızı inceledim. Ürün satan işletmelerde satışın önündeki en büyük engel genellikle; yavaş veya güven vermeyen web sitesi, ürünün kalitesini tam yansıtmayan görseller ve birbirinden kopuk yürütülen reklam süreçleri oluyor.
 
 {{Özel Not}}
 
@@ -259,7 +259,7 @@ Ben Berat Sırma. {{Şehir}} bölgesindeki işletmeler için e-ticaret sitesi ve
 
 Konkap, ÇZ Yerli Üretim, Bacco ve Monofi gibi markalarla gerçekleştirdiğim web, ambalaj ve reklam işlerini www.beratsirma.com.tr adresinden inceleyebilirsiniz.
 
-Uygun olduğunuz bir gün 10 dakikalık kısa bir görüşmede {{Firma Adı}}'nın online satış ve web tarafında neler geliştirebileceğimizi paylaşmak isterim. Bu maile yanıt dönmeniz yeterli.
+Uygun olduğunuz bir gün 10 dakikalık kısa bir görüşmede {{Firma Adı}} için online satış ve web tarafında neler geliştirebileceğimizi paylaşmak isterim. Bu maile yanıt dönmeniz yeterli.
 
 İyi çalışmalar dilerim,
 
@@ -279,7 +279,7 @@ Tel / WhatsApp: 0539 731 5397`,
     subject: "{{Firma Adı}} için Google Ads ve teklif reklamları hakkında",
     body: `{{Hitap}},
 
-{{Firma Adı}}'nın dijital görünürlüğünü inceledim. Sigorta, emlak ve kurumsal hizmet sektörlerinde en sıcak müşteriler, tam o an Google'da arama yapan kişilerden çıkıyor. Doğru kurulmuş bir Google Ads kampanyası ve güven veren bir web/sosyal medya vitrini birleştiğinde boşa giden tıklamalar azalıyor, doğrudan teklif talepleri artıyor.
+{{Firma Adı}} dijital görünürlüğünüzü inceledim. Sigorta, emlak ve kurumsal hizmet sektörlerinde en sıcak müşteriler, tam o an Google'da arama yapan kişilerden çıkıyor. Doğru kurulmuş bir Google Ads kampanyası ve güven veren bir web/sosyal medya vitrini birleştiğinde boşa giden tıklamalar azalıyor, doğrudan teklif talepleri artıyor.
 
 {{Özel Not}}
 
@@ -307,7 +307,7 @@ Tel / WhatsApp: 0539 731 5397`,
     subject: "{{Firma Adı}} dijital pazarlama ve görsel süreçleri hakkında",
     body: `{{Hitap}},
 
-{{Firma Adı}}'nın çalışmalarını inceledim. {{Şehir}} bölgesindeki birçok işletmenin yaşadığı en büyük zaman kaybı; sosyal medya reklamları için ayrı, Google reklamları için ayrı, fotoğraf/video çekimi veya tasarım/web işleri için ayrı kişilerle uğraşmak oluyor.
+{{Firma Adı}} çalışmalarınızı inceledim. {{Şehir}} bölgesindeki birçok işletmenin yaşadığı en büyük zaman kaybı; sosyal medya reklamları için ayrı, Google reklamları için ayrı, fotoğraf/video çekimi veya tasarım/web işleri için ayrı kişilerle uğraşmak oluyor.
 
 {{Özel Not}}
 
@@ -335,7 +335,7 @@ Tel / WhatsApp: 0539 731 5397`,
     subject: "Re: {{İlk Konu}}",
     body: `{{Hitap}},
 
-Geçen günlerde {{Firma Adı}}'nın dijital reklam, sosyal medya, çekim ve web süreçlerini {{Şehir}} bölgesinde tek elden yönetme konusunda kısa bir mail iletmiştim; yoğunlukta gözden kaçmış olabilir diye nazikçe hatırlatmak istedim.
+Geçen günlerde {{Firma Adı}} için dijital reklam, sosyal medya, çekim ve web süreçlerini {{Şehir}} bölgesinde tek elden yönetme konusunda kısa bir mail iletmiştim; yoğunlukta gözden kaçmış olabilir diye nazikçe hatırlatmak istedim.
 
 Güncel portfolyo ve referanslarıma www.beratsirma.com.tr adresinden göz atabilirsiniz.
 

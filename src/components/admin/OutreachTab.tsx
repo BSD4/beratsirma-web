@@ -1403,10 +1403,10 @@ export function OutreachTab({
                 <div className="flex items-center justify-between gap-2">
                   <div className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#F4F3EF]">
                     <Eye className="w-4 h-4 text-[#DFBE82]" />
-                    <span>Patronun Göreceği Canlı Önizleme</span>
+                    <span>Canlı E-posta Önizlemesi</span>
                   </div>
-                  <span className="text-[10px] font-mono uppercase px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
-                    Saf Düz Metin (HTML Yok)
+                  <span className="text-[10px] font-mono uppercase px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 shrink-0">
+                    Saf Düz Metin
                   </span>
                 </div>
 
@@ -1418,13 +1418,16 @@ export function OutreachTab({
                     <div>
                       <strong className="text-gray-700">Kime:</strong>{" "}
                       {composeMode === "single"
-                        ? email || "info@ornekfirma.com.tr"
+                        ? email.trim() || `${testEmail.trim() || "alici@firma.com.tr"} (test)`
                         : `${validBatchRows.length} seçili firma (kişiselleştirilmiş)`}
                     </div>
-                    <div>
-                      <strong className="text-gray-700">Yanıt Adresi:</strong>{" "}
-                      {data.settings.replyTo}
-                    </div>
+                    {data.settings.replyTo.trim().toLowerCase() !==
+                      fromEmail.trim().toLowerCase() && (
+                      <div>
+                        <strong className="text-gray-700">Yanıt Adresi:</strong>{" "}
+                        {data.settings.replyTo}
+                      </div>
+                    )}
                     <div className="pt-1 text-sm font-semibold text-gray-900">
                       {renderedSubject}
                     </div>
