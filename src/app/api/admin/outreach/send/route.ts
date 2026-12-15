@@ -1,11 +1,14 @@
 import { NextResponse } from "next/server";
-import { Resend } from "resend";
 import { isAdminAuthenticated } from "@/lib/admin-auth";
 import {
   countSentToday,
   getOutreachData,
   saveOutreachData,
 } from "@/lib/outreach-storage";
+import {
+  getOutreachMailerInfo,
+  sendOutreachEmail,
+} from "@/lib/outreach-mailer";
 import type { OutreachCity, OutreachRecord } from "@/types/outreach";
 
 interface SendOutreachPayload {
@@ -26,15 +29,6 @@ interface SendOutreachPayload {
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-function resolveFromEmailAddress(): string {
-  const raw =
-    process.env.OUTREACH_FROM_EMAIL ||
-    process.env.CONTACT_FROM_EMAIL ||
-    "iletisim@beratsirma.com.tr";
-  const match = raw.match(/<([^>]+)>/);
-  return (match ? match[1] : raw).trim();
-}
-
 export async function POST(request: Request) {
   const authed = await isAdminAuthenticated();
   if (!authed) {
@@ -45,10 +39,10 @@ export async function POST(request: Request) {
     const payload = (await request.json()) as SendOutreachPayload;
     const data = await getOutreachData();
     const sentToday = countSentToday(data.records);
+    const mailerInfo = getOutreachMailerInfo(data.settings.senderName);
 
     const isTest = Boolean(payload.isTest);
     const isFollowUp = Boolean(payload.followUpRecordId);
-    const fromEmailAddr = resolveFromEmailAddress();
 
     const targetEmail = (
       isTest ? payload.email || "sirma_berat@hotmail.com" : payload.email || ""
@@ -113,43 +107,28 @@ export async function POST(request: Request) {
       }
     }
 
-    const fromHeader = `${data.settings.senderName} <${fromEmailAddr}>`;
-    const replyTo = (data.settings.replyTo || fromEmailAddr).trim();
+    const replyTo = (data.settings.replyTo || mailerInfo.fromEmail).trim();
 
-    const apiKey = process.env.RESEND_API_KEY;
-    let resendId: string | undefined;
-    let previewMode = false;
-
-    if (!apiKey) {
-      previewMode = true;
-      console.log("[B2B_OUTREACH_PREVIEW]", {
-        from: fromHeader,
+    let sendResult;
+    try {
+      sendResult = await sendOutreachEmail({
+        senderName: data.settings.senderName,
+        replyTo,
         to: targetEmail,
-        replyTo,
-        subject,
-        mode: "plain-text-only",
-      });
-    } else {
-      const resend = new Resend(apiKey);
-      // Pure plain-text email (no HTML/CSS/tracking links) for maximum B2B Inbox placement
-      const { data: sendRes, error } = await resend.emails.send({
-        from: fromHeader,
-        to: [targetEmail],
-        replyTo,
         subject,
         text: bodyText,
       });
-
-      if (error) {
-        console.error("Resend B2B outreach error:", error);
-        return NextResponse.json(
-          {
-            error: `Resend gönderim hatası: ${error.message || "E-posta gönderilemedi."}`,
-          },
-          { status: 502 }
-        );
-      }
-      resendId = sendRes?.id;
+    } catch (sendErr) {
+      console.error("Outreach mailer error:", sendErr);
+      return NextResponse.json(
+        {
+          error:
+            sendErr instanceof Error
+              ? `Gönderim hatası (${mailerInfo.providerLabel}): ${sendErr.message}`
+              : "E-posta gönderilemedi.",
+        },
+        { status: 502 }
+      );
     }
 
     // Test email does not modify CRM records
@@ -157,11 +136,12 @@ export async function POST(request: Request) {
       return NextResponse.json({
         ok: true,
         isTest: true,
-        previewMode,
+        provider: sendResult.provider,
+        previewMode: sendResult.previewMode,
         sentToday,
-        message: previewMode
+        message: sendResult.previewMode
           ? `Test maili yerel önizleme modunda işlendi (canlı sunucuda ${targetEmail} adresine gider).`
-          : `Saf düz metin test maili ${targetEmail} adresine gönderildi!`,
+          : `Test maili ${mailerInfo.providerLabel} üzerinden ${targetEmail} adresine gönderildi!`,
       });
     }
 
@@ -194,7 +174,7 @@ export async function POST(request: Request) {
         sentAt: nowIso,
         status: "sent",
         notes: "",
-        resendId,
+        resendId: sendResult.messageId,
       };
       data.records = [newRecord, ...data.records];
       savedRecord = newRecord;
@@ -205,13 +185,14 @@ export async function POST(request: Request) {
 
     return NextResponse.json({
       ok: true,
-      previewMode,
+      provider: sendResult.provider,
+      previewMode: sendResult.previewMode,
       record: savedRecord,
       data,
       sentToday: updatedSentToday,
       message: isFollowUp
-        ? `Takip maili ${targetEmail} adresine gönderildi.`
-        : `${company} (${targetEmail}) adresine başarıyla gönderildi.`,
+        ? `Takip maili (${mailerInfo.providerLabel}) ${targetEmail} adresine gönderildi.`
+        : `${company} (${targetEmail}) adresine ${mailerInfo.providerLabel} ile gönderildi.`,
     });
   } catch (err) {
     console.error("Outreach send API error:", err);

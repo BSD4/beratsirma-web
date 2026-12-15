@@ -5,17 +5,9 @@ import {
   getOutreachData,
   saveOutreachData,
 } from "@/lib/outreach-storage";
+import { getOutreachMailerInfo } from "@/lib/outreach-mailer";
 import { DEFAULT_OUTREACH_TEMPLATES } from "@/data/outreach-templates";
 import type { OutreachSettings, OutreachStatus, OutreachTemplate } from "@/types/outreach";
-
-function resolveFromEmailAddress(): string {
-  const raw =
-    process.env.OUTREACH_FROM_EMAIL ||
-    process.env.CONTACT_FROM_EMAIL ||
-    "iletisim@beratsirma.com.tr";
-  const match = raw.match(/<([^>]+)>/);
-  return (match ? match[1] : raw).trim();
-}
 
 export async function GET() {
   const authed = await isAdminAuthenticated();
@@ -26,11 +18,15 @@ export async function GET() {
   try {
     const data = await getOutreachData();
     const sentToday = countSentToday(data.records);
+    const mailer = getOutreachMailerInfo(data.settings.senderName);
     return NextResponse.json({
       data,
       sentToday,
-      hasResendKey: Boolean(process.env.RESEND_API_KEY),
-      fromAddress: `${data.settings.senderName} <${resolveFromEmailAddress()}>`,
+      hasResendKey: mailer.configured,
+      mailerProvider: mailer.provider,
+      mailerLabel: mailer.providerLabel,
+      fromEmail: mailer.fromEmail,
+      fromAddress: mailer.fromHeader,
     });
   } catch (err) {
     return NextResponse.json(
@@ -119,12 +115,16 @@ export async function PUT(request: Request) {
 
     await saveOutreachData(next);
     const saved = await getOutreachData();
+    const mailer = getOutreachMailerInfo(saved.settings.senderName);
 
     return NextResponse.json({
       ok: true,
       data: saved,
       sentToday: countSentToday(saved.records),
-      fromAddress: `${saved.settings.senderName} <${resolveFromEmailAddress()}>`,
+      mailerProvider: mailer.provider,
+      mailerLabel: mailer.providerLabel,
+      fromEmail: mailer.fromEmail,
+      fromAddress: mailer.fromHeader,
     });
   } catch (err) {
     return NextResponse.json(

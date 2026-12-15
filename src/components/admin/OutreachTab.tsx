@@ -114,6 +114,9 @@ export function OutreachTab({
   const [data, setData] = useState<OutreachData | null>(null);
   const [sentToday, setSentToday] = useState(0);
   const [hasResendKey, setHasResendKey] = useState(true);
+  const [mailerProvider, setMailerProvider] = useState<"smtp" | "resend" | "preview">("resend");
+  const [mailerLabel, setMailerLabel] = useState("Resend API");
+  const [fromEmail, setFromEmail] = useState("iletisim@beratsirma.com.tr");
   const [fromAddress, setFromAddress] = useState("Berat Sırma <iletisim@beratsirma.com.tr>");
 
   const [subTab, setSubTab] = useState<SubTab>("compose");
@@ -177,6 +180,9 @@ export function OutreachTab({
       setData(loaded);
       setSentToday(json.sentToday || 0);
       setHasResendKey(Boolean(json.hasResendKey));
+      if (json.mailerProvider) setMailerProvider(json.mailerProvider);
+      if (json.mailerLabel) setMailerLabel(json.mailerLabel);
+      if (json.fromEmail) setFromEmail(json.fromEmail);
       if (json.fromAddress) setFromAddress(json.fromAddress);
 
       setSettingsDraft({ ...loaded.settings });
@@ -399,11 +405,12 @@ export function OutreachTab({
     if (!data) return;
     setSavingSettings(true);
     try {
+      const targetReplyTo = fromEmail || "iletisim@beratsirma.com.tr";
       const res = await fetch("/api/admin/outreach", {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          settings: { replyTo: "iletisim@beratsirma.com.tr" },
+          settings: { replyTo: targetReplyTo },
         }),
       });
       const json = await res.json();
@@ -413,7 +420,7 @@ export function OutreachTab({
       setSettingsDraft({ ...saved.settings });
       showToast(
         "ok",
-        "Yanıt adresi iletisim@beratsirma.com.tr olarak güncellendi (Hotmail spam uyuşmazlığı giderildi)."
+        `Yanıt adresi ${targetReplyTo} olarak güncellendi.`
       );
     } catch (err) {
       showToast("err", err instanceof Error ? err.message : "Güncelleme hatası.");
@@ -885,10 +892,24 @@ export function OutreachTab({
             <h2 className="text-xl sm:text-2xl font-semibold text-[#F4F3EF]">
               Sektör Bazlı B2B Mail Gönderim &amp; Takip Merkezi
             </h2>
-            <p className="text-xs text-[#9CA3AF]">
-              Gönderen: <span className="text-[#E5E7EB] font-mono">{fromAddress}</span> · Yanıtlar:{" "}
-              <span className="text-[#DFBE82] font-mono">{data.settings.replyTo}</span>
-            </p>
+            <div className="flex flex-wrap items-center gap-2 text-xs text-[#9CA3AF]">
+              <span>
+                Gönderen: <span className="text-[#E5E7EB] font-mono">{fromAddress}</span>
+              </span>
+              <span>·</span>
+              <span>
+                Yanıtlar: <span className="text-[#DFBE82] font-mono">{data.settings.replyTo}</span>
+              </span>
+              <span
+                className={`inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-mono border ${
+                  mailerProvider === "smtp"
+                    ? "bg-emerald-500/15 text-emerald-300 border-emerald-500/35"
+                    : "bg-amber-500/15 text-amber-300 border-amber-500/35"
+                }`}
+              >
+                Motor: {mailerLabel}
+              </span>
+            </div>
           </div>
           <button
             type="button"
@@ -909,21 +930,21 @@ export function OutreachTab({
           </div>
         )}
 
-        {!data.settings.replyTo.toLowerCase().endsWith("@beratsirma.com.tr") && (
-          <div className="mt-4 rounded-xl bg-red-500/10 border border-red-500/35 px-3.5 py-2.5 text-xs text-red-200 flex flex-wrap items-center justify-between gap-2">
+        {data.settings.replyTo.trim().toLowerCase() !== fromEmail.trim().toLowerCase() && (
+          <div className="mt-4 rounded-xl bg-amber-500/10 border border-amber-500/35 px-3.5 py-2.5 text-xs text-amber-200 flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-2">
-              <AlertCircle className="w-4 h-4 shrink-0 text-red-300" />
+              <AlertCircle className="w-4 h-4 shrink-0 text-amber-300" />
               <span>
-                <strong>Spam Uyarısı:</strong> Yanıt adresi (<code>{data.settings.replyTo}</code>) farklı bir domainde. ImprovMX yönlendirmesini kurduktan sonra <code>iletisim@beratsirma.com.tr</code> yapmanız Gelen Kutusu oranını ciddi artırır.
+                <strong>Yanıt Adresi Uyarısı:</strong> Gönderen adres (<code>{fromEmail}</code>) ile yanıt adresi (<code>{data.settings.replyTo}</code>) farklı. En yüksek Gelen Kutusu oranı için ikisini eşitlemeniz önerilir.
               </span>
             </div>
             <button
               type="button"
               onClick={handleFixReplyToSameDomain}
               disabled={savingSettings}
-              className="px-3 py-1.5 rounded-full bg-red-500/20 hover:bg-red-500/30 border border-red-400/40 text-red-100 font-semibold cursor-pointer shrink-0"
+              className="px-3 py-1.5 rounded-full bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/40 text-amber-100 font-semibold cursor-pointer shrink-0"
             >
-              iletisim@beratsirma.com.tr Yap
+              {fromEmail} Yap
             </button>
           </div>
         )}
