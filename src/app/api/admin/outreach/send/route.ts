@@ -45,7 +45,7 @@ export async function POST(request: Request) {
     const isFollowUp = Boolean(payload.followUpRecordId);
 
     const targetEmail = (
-      isTest ? payload.email || "sirma_berat@hotmail.com" : payload.email || ""
+      isTest ? payload.email || mailerInfo.fromEmail : payload.email || ""
     )
       .trim()
       .toLowerCase();

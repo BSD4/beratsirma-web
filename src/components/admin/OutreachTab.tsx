@@ -132,7 +132,7 @@ export function OutreachTab({
   const [allowDuplicate, setAllowDuplicate] = useState(false);
   const [subjectDraft, setSubjectDraft] = useState("");
   const [bodyDraft, setBodyDraft] = useState("");
-  const [testEmail, setTestEmail] = useState("sirma_berat@hotmail.com");
+  const [testEmail, setTestEmail] = useState("berat@beratsirma.com.tr");
   const [sending, setSending] = useState(false);
   const [sendingTest, setSendingTest] = useState(false);
 

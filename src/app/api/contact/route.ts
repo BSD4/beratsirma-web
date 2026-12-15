@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import nodemailer from "nodemailer";
 import { Resend } from "resend";
 
 interface ContactPayload {
@@ -70,12 +71,19 @@ export async function POST(request: Request) {
       utm.referrer ? `Referrer: ${utm.referrer}` : null,
     ].filter(Boolean);
 
-    const apiKey = process.env.RESEND_API_KEY;
-    const toEmail = process.env.CONTACT_TO_EMAIL || "sirma_berat@hotmail.com";
-    const fromEmail =
-      process.env.CONTACT_FROM_EMAIL || "Berat Sırma Platform <onboarding@resend.dev>";
+    const smtpHost = (process.env.SMTP_HOST || "").trim();
+    const smtpUser = (process.env.SMTP_USER || "").trim();
+    const smtpPass = (process.env.SMTP_PASS || "").replace(/\s+/g, "");
+    const hasSmtp = Boolean(smtpHost && smtpUser && smtpPass);
 
-    if (!apiKey) {
+    const apiKey = process.env.RESEND_API_KEY;
+    const toEmail =
+      process.env.CONTACT_TO_EMAIL || smtpUser || "berat@beratsirma.com.tr";
+    const fromEmail = hasSmtp
+      ? `Berat Sırma Platform <${smtpUser}>`
+      : process.env.CONTACT_FROM_EMAIL || "Berat Sırma Platform <onboarding@resend.dev>";
+
+    if (!hasSmtp && !apiKey) {
       // Development fallback so local previews can test form flow smoothly
       console.log("[CONTACT_FORM_PREVIEW]", {
         name,
@@ -90,11 +98,10 @@ export async function POST(request: Request) {
         ok: true,
         previewMode: true,
         message:
-          "Mesajınız test modunda kaydedildi. Canlı yayında Vercel'e RESEND_API_KEY eklendiğinde doğrudan e-postanıza iletilecektir.",
+          "Mesajınız test modunda kaydedildi. Canlı yayında SMTP veya RESEND_API_KEY eklendiğinde doğrudan e-postanıza iletilecektir.",
       });
     }
 
-    const resend = new Resend(apiKey);
     const subject = `[Web Talebi · ${topic}] ${company ? `${company} — ` : ""}${name}`;
 
     const html = `
@@ -123,20 +130,40 @@ export async function POST(request: Request) {
       </div>
     `;
 
-    const { error } = await resend.emails.send({
-      from: fromEmail,
-      to: [toEmail],
-      replyTo: email,
-      subject,
-      html,
-    });
+    if (hasSmtp) {
+      const portRaw = Number(process.env.SMTP_PORT || "465");
+      const port = Number.isFinite(portRaw) && portRaw > 0 ? portRaw : 465;
+      const transporter = nodemailer.createTransport({
+        name: "beratsirma.com.tr",
+        host: smtpHost,
+        port,
+        secure: port === 465,
+        auth: { user: smtpUser, pass: smtpPass },
+      });
+      await transporter.sendMail({
+        from: fromEmail,
+        to: toEmail,
+        replyTo: email,
+        subject,
+        html,
+      });
+    } else if (apiKey) {
+      const resend = new Resend(apiKey);
+      const { error } = await resend.emails.send({
+        from: fromEmail,
+        to: [toEmail],
+        replyTo: email,
+        subject,
+        html,
+      });
 
-    if (error) {
-      console.error("Resend error:", error);
-      return NextResponse.json(
-        { error: "E-posta gönderiminde geçici bir sorun oluştu. Lütfen doğrudan e-posta veya WhatsApp ile ulaşın." },
-        { status: 502 }
-      );
+      if (error) {
+        console.error("Resend error:", error);
+        return NextResponse.json(
+          { error: "E-posta gönderiminde geçici bir sorun oluştu. Lütfen doğrudan e-posta veya WhatsApp ile ulaşın." },
+          { status: 502 }
+        );
+      }
     }
 
     return NextResponse.json({
