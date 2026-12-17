@@ -53,13 +53,15 @@ export default async function CookiePolicyPage() {
       <Navbar site={cms.site} />
       <main className="flex-1 pt-28 pb-20">
         <div className="max-w-4xl mx-auto px-5 sm:px-8">
-          <Link
-            href="/"
-            className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-[#A7AEBA] hover:text-[#DFBE82] transition-colors mb-8"
-          >
-            <ArrowLeft className="w-3.5 h-3.5" />
-            <span>Ana Sayfaya Dön</span>
-          </Link>
+          <div className="mb-8">
+            <Link
+              href="/"
+              className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-[#A7AEBA] hover:text-[#DFBE82] transition-colors"
+            >
+              <ArrowLeft className="w-3.5 h-3.5" />
+              <span>Ana Sayfaya Dön</span>
+            </Link>
+          </div>
 
           <div className="inline-flex items-center gap-2 font-mono text-xs tracking-[0.14em] text-[#DFBE82] uppercase mb-3">
             <Cookie className="w-4 h-4 text-[#C49A52]" />

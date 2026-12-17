@@ -3,7 +3,6 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import Script from "next/script";
 import { Cookie, ShieldCheck, SlidersHorizontal, X } from "lucide-react";
 import {
   CONSENT_UPDATED_EVENT,
@@ -13,12 +12,40 @@ import {
   type CookiePreferences,
 } from "@/lib/cookie-consent";
 
-const GA_ID = (process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID || "").trim();
-const META_PIXEL_ID = (process.env.NEXT_PUBLIC_META_PIXEL_ID || "").trim();
+const GA_SCRIPT_DOM_ID = "bs-ga4-script";
+const META_SCRIPT_DOM_ID = "bs-meta-pixel-script";
+
+function ensureGtagStub() {
+  if (typeof window === "undefined") return;
+  window.dataLayer = window.dataLayer || [];
+  if (typeof window.gtag !== "function") {
+    window.gtag = function gtag(...args: unknown[]) {
+      window.dataLayer?.push(args);
+    };
+  }
+}
+
+function initDefaultConsent() {
+  if (typeof window === "undefined") return;
+  ensureGtagStub();
+  if (!(window as unknown as Record<string, boolean>).__bsConsentDefaultSet) {
+    window.gtag?.("consent", "default", {
+      ad_storage: "denied",
+      ad_user_data: "denied",
+      ad_personalization: "denied",
+      analytics_storage: "denied",
+      functionality_storage: "granted",
+      security_storage: "granted",
+      wait_for_update: 500,
+    });
+    (window as unknown as Record<string, boolean>).__bsConsentDefaultSet = true;
+  }
+}
 
 function updateGoogleConsent(prefs: { analytics: boolean; marketing: boolean }) {
-  if (typeof window === "undefined" || typeof window.gtag !== "function") return;
-  window.gtag("consent", "update", {
+  if (typeof window === "undefined") return;
+  ensureGtagStub();
+  window.gtag?.("consent", "update", {
     analytics_storage: prefs.analytics ? "granted" : "denied",
     ad_storage: prefs.marketing ? "granted" : "denied",
     ad_user_data: prefs.marketing ? "granted" : "denied",
@@ -28,9 +55,63 @@ function updateGoogleConsent(prefs: { analytics: boolean; marketing: boolean }) 
   });
 }
 
-export function ConsentAndAnalytics() {
+function loadGa4Script(gaId: string, prefs: { analytics: boolean; marketing: boolean }) {
+  if (typeof window === "undefined" || !gaId || !prefs.analytics) return;
+  initDefaultConsent();
+  updateGoogleConsent(prefs);
+
+  if (!document.getElementById(GA_SCRIPT_DOM_ID)) {
+    const script = document.createElement("script");
+    script.id = GA_SCRIPT_DOM_ID;
+    script.async = true;
+    script.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(gaId)}`;
+    document.head.appendChild(script);
+
+    window.gtag?.("js", new Date());
+    window.gtag?.("config", gaId, {
+      anonymize_ip: true,
+      page_path: window.location.pathname + window.location.search,
+    });
+  }
+}
+
+function loadMetaPixel(pixelId: string) {
+  if (typeof window === "undefined" || !pixelId) return;
+  if (document.getElementById(META_SCRIPT_DOM_ID)) return;
+
+  const script = document.createElement("script");
+  script.id = META_SCRIPT_DOM_ID;
+  script.innerHTML = `
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)}(window, document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '${pixelId.replace(/'/g, "")}');
+    fbq('track', 'PageView');
+  `;
+  document.head.appendChild(script);
+}
+
+export function ConsentAndAnalytics({
+  gaId: gaIdProp,
+  metaPixelId: metaPixelIdProp,
+}: {
+  gaId?: string;
+  metaPixelId?: string;
+}) {
   const pathname = usePathname();
   const isAdminRoute = pathname?.startsWith("/bs");
+
+  const gaId = (gaIdProp || process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID || "").trim();
+  const metaPixelId = (
+    metaPixelIdProp ||
+    process.env.NEXT_PUBLIC_META_PIXEL_ID ||
+    ""
+  ).trim();
 
   const [mounted, setMounted] = useState(false);
   const [consent, setConsent] = useState<CookiePreferences | null>(null);
@@ -41,13 +122,27 @@ export function ConsentAndAnalytics() {
   const [draftMarketing, setDraftMarketing] = useState(false);
 
   useEffect(() => {
+    if (isAdminRoute) return;
     setMounted(true);
+
+    if (gaId) {
+      initDefaultConsent();
+    }
+
     const existing = readStoredConsent();
     if (existing) {
       setConsent(existing);
       setDraftAnalytics(existing.analytics);
       setDraftMarketing(existing.marketing);
-      updateGoogleConsent(existing);
+      if (gaId) {
+        updateGoogleConsent(existing);
+        if (existing.analytics) {
+          loadGa4Script(gaId, existing);
+        }
+      }
+      if (metaPixelId && existing.marketing) {
+        loadMetaPixel(metaPixelId);
+      }
       setShowBanner(false);
     } else {
       setShowBanner(true);
@@ -64,7 +159,15 @@ export function ConsentAndAnalytics() {
       const custom = e as CustomEvent<CookiePreferences>;
       if (custom.detail) {
         setConsent(custom.detail);
-        updateGoogleConsent(custom.detail);
+        if (gaId) {
+          updateGoogleConsent(custom.detail);
+          if (custom.detail.analytics) {
+            loadGa4Script(gaId, custom.detail);
+          }
+        }
+        if (metaPixelId && custom.detail.marketing) {
+          loadMetaPixel(metaPixelId);
+        }
       }
     };
 
@@ -74,24 +177,32 @@ export function ConsentAndAnalytics() {
       window.removeEventListener(OPEN_COOKIE_SETTINGS_EVENT, onOpenModal);
       window.removeEventListener(CONSENT_UPDATED_EVENT, onConsentUpdated);
     };
-  }, []);
+  }, [gaId, metaPixelId, isAdminRoute]);
 
-  // Track SPA route changes in GA4 when analytics consent is granted
+  // Track SPA route transitions when analytics consent is granted
   useEffect(() => {
-    if (!GA_ID || !consent?.analytics || isAdminRoute) return;
-    if (typeof window !== "undefined" && typeof window.gtag === "function") {
-      window.gtag("config", GA_ID, {
+    if (!gaId || !consent?.analytics || isAdminRoute) return;
+    if (typeof window !== "undefined" && document.getElementById(GA_SCRIPT_DOM_ID)) {
+      window.gtag?.("config", gaId, {
         page_path: pathname,
       });
     }
-  }, [pathname, consent?.analytics, isAdminRoute]);
+  }, [pathname, gaId, consent?.analytics, isAdminRoute]);
 
   const applyChoice = (analytics: boolean, marketing: boolean) => {
     const saved = saveStoredConsent({ analytics, marketing });
     setConsent(saved);
     setDraftAnalytics(saved.analytics);
     setDraftMarketing(saved.marketing);
-    updateGoogleConsent(saved);
+    if (gaId) {
+      updateGoogleConsent(saved);
+      if (saved.analytics) {
+        loadGa4Script(gaId, saved);
+      }
+    }
+    if (metaPixelId && saved.marketing) {
+      loadMetaPixel(metaPixelId);
+    }
     setShowBanner(false);
     setShowModal(false);
   };
@@ -100,73 +211,8 @@ export function ConsentAndAnalytics() {
     return null;
   }
 
-  const allowAnalytics = Boolean(GA_ID && consent?.analytics);
-  const allowMarketing = Boolean(META_PIXEL_ID && consent?.marketing);
-
   return (
     <>
-      {/* Google Consent Mode v2 default + GA4 loader (only loads gtag.js once analytics consent is granted) */}
-      {GA_ID && (
-        <Script id="ga-consent-default" strategy="afterInteractive">
-          {`
-            window.dataLayer = window.dataLayer || [];
-            function gtag(){dataLayer.push(arguments);}
-            window.gtag = gtag;
-            gtag('consent', 'default', {
-              'ad_storage': 'denied',
-              'ad_user_data': 'denied',
-              'ad_personalization': 'denied',
-              'analytics_storage': 'denied',
-              'functionality_storage': 'granted',
-              'security_storage': 'granted',
-              'wait_for_update': 500
-            });
-          `}
-        </Script>
-      )}
-
-      {allowAnalytics && (
-        <>
-          <Script
-            src={`https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(GA_ID)}`}
-            strategy="afterInteractive"
-          />
-          <Script id="ga4-init" strategy="afterInteractive">
-            {`
-              window.dataLayer = window.dataLayer || [];
-              function gtag(){dataLayer.push(arguments);}
-              window.gtag = gtag;
-              gtag('consent', 'update', {
-                'analytics_storage': 'granted',
-                'ad_storage': '${consent?.marketing ? "granted" : "denied"}',
-                'ad_user_data': '${consent?.marketing ? "granted" : "denied"}',
-                'ad_personalization': '${consent?.marketing ? "granted" : "denied"}'
-              });
-              gtag('js', new Date());
-              gtag('config', '${GA_ID}', { anonymize_ip: true });
-            `}
-          </Script>
-        </>
-      )}
-
-      {/* Optional Meta Pixel (only loads when marketing consent is granted and pixel ID is configured) */}
-      {allowMarketing && (
-        <Script id="meta-pixel-init" strategy="afterInteractive">
-          {`
-            !function(f,b,e,v,n,t,s)
-            {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-            n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-            if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-            n.queue=[];t=b.createElement(e);t.async=!0;
-            t.src=v;s=b.getElementsByTagName(e)[0];
-            s.parentNode.insertBefore(t,s)}(window, document,'script',
-            'https://connect.facebook.net/en_US/fbevents.js');
-            fbq('init', '${META_PIXEL_ID}');
-            fbq('track', 'PageView');
-          `}
-        </Script>
-      )}
-
       {/* Subtle Bottom-Left Cookie Banner */}
       {mounted && showBanner && !showModal && (
         <div
@@ -269,7 +315,6 @@ export function ConsentAndAnalytics() {
             </div>
 
             <div className="p-6 space-y-4 max-h-[65vh] overflow-y-auto">
-              {/* Necessary */}
               <div className="rounded-2xl bg-[#0A0C0F] border border-white/[0.08] p-4 flex items-start justify-between gap-4">
                 <div>
                   <div className="flex items-center gap-2">
@@ -290,7 +335,6 @@ export function ConsentAndAnalytics() {
                 </div>
               </div>
 
-              {/* Analytics */}
               <div className="rounded-2xl bg-[#0A0C0F] border border-white/[0.08] p-4 flex items-start justify-between gap-4">
                 <div>
                   <div className="text-sm font-medium text-[#F4F3EF]">
@@ -316,7 +360,6 @@ export function ConsentAndAnalytics() {
                 </button>
               </div>
 
-              {/* Marketing */}
               <div className="rounded-2xl bg-[#0A0C0F] border border-white/[0.08] p-4 flex items-start justify-between gap-4">
                 <div>
                   <div className="text-sm font-medium text-[#F4F3EF]">
