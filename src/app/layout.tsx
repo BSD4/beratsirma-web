@@ -7,6 +7,7 @@ import {
 import "./globals.css";
 import { SITE } from "@/data/site";
 import { SEO_CONFIG, SEO_FAQS, SEO_KEYWORDS, SEO_SERVICE_OFFERS } from "@/data/seo";
+import { ConsentAndAnalytics } from "@/components/ConsentAndAnalytics";
 
 const cormorantGaramond = Cormorant_Garamond({
   subsets: ["latin", "latin-ext"],
@@ -212,6 +213,7 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
         {children}
+        <ConsentAndAnalytics />
       </body>
     </html>
   );

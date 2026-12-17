@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState, type FormEvent } from "react";
+import Link from "next/link";
 import { motion } from "framer-motion";
 import {
   Check,
@@ -14,6 +15,7 @@ import {
   AlertCircle,
 } from "lucide-react";
 import { DEFAULT_CMS_CONTENT } from "@/data/cms-defaults";
+import { trackAnalyticsEvent } from "@/lib/cookie-consent";
 import type { CmsContent } from "@/types/cms";
 
 interface UtmInfo {
@@ -116,6 +118,12 @@ export function ContactSection({
       }
 
       setStatus("success");
+      trackAnalyticsEvent("generate_lead", {
+        event_category: "contact_form",
+        topic,
+        utm_source: utm.utm_source,
+        utm_campaign: utm.utm_campaign,
+      });
       setFeedback(
         data.message ||
           "Mesajınız başarıyla ulaştı. En geç 24 saat içinde bizzat dönüş yapacağım."
@@ -223,6 +231,12 @@ export function ContactSection({
                 href={site.whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={() =>
+                  trackAnalyticsEvent("whatsapp_click", {
+                    event_category: "contact",
+                    location: "contact_section",
+                  })
+                }
                 className="rounded-xl bg-[#C49A52]/10 border border-[#C49A52]/35 hover:bg-[#C49A52]/18 p-4 flex items-center justify-between gap-3 transition-colors"
               >
                 <div className="flex items-center gap-3.5">
@@ -414,6 +428,24 @@ export function ContactSection({
                   </>
                 )}
               </button>
+
+              <p className="text-[11px] text-[#7A8291] text-center leading-relaxed">
+                Mesajı göndererek{" "}
+                <Link
+                  href="/kvkk"
+                  className="text-[#DFBE82] underline underline-offset-2 hover:text-[#F4F3EF]"
+                >
+                  KVKK Aydınlatma Metni
+                </Link>{" "}
+                ve{" "}
+                <Link
+                  href="/cerez-politikasi"
+                  className="text-[#DFBE82] underline underline-offset-2 hover:text-[#F4F3EF]"
+                >
+                  Çerez Politikası
+                </Link>{" "}
+                hakkında bilgilendirildiğinizi onaylarsınız.
+              </p>
             </form>
           </motion.div>
         </div>
