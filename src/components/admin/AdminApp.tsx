@@ -474,6 +474,47 @@ export function AdminApp({
                     }
                   />
                 </Field>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <Field label="Instagram Profil URL'si">
+                    <input
+                      className={INPUT_CLS}
+                      placeholder="https://www.instagram.com/beratsirma.com.tr/"
+                      value={content.site.instagramUrl || ""}
+                      onChange={(e) =>
+                        updateContent((p) => ({
+                          ...p,
+                          site: { ...p.site, instagramUrl: e.target.value },
+                        }))
+                      }
+                    />
+                  </Field>
+                  <Field label="Instagram Kullanıcı Adı">
+                    <input
+                      className={INPUT_CLS}
+                      placeholder="@beratsirma.com.tr"
+                      value={content.site.instagramHandle || ""}
+                      onChange={(e) =>
+                        updateContent((p) => ({
+                          ...p,
+                          site: { ...p.site, instagramHandle: e.target.value },
+                        }))
+                      }
+                    />
+                  </Field>
+                </div>
+                <Field label="Facebook Sayfası URL'si (Opsiyonel)">
+                  <input
+                    className={INPUT_CLS}
+                    placeholder="https://www.facebook.com/..."
+                    value={content.site.facebookUrl || ""}
+                    onChange={(e) =>
+                      updateContent((p) => ({
+                        ...p,
+                        site: { ...p.site, facebookUrl: e.target.value },
+                      }))
+                    }
+                  />
+                </Field>
               </SectionCard>
 
               <SectionCard title="Üst Menü Bağlantıları">

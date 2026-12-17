@@ -4,8 +4,10 @@ import { useEffect, useState, type FormEvent } from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import {
+  ArrowUpRight,
   Check,
   Copy,
+  Instagram,
   Mail,
   MessageSquare,
   Phone,
@@ -226,6 +228,38 @@ export function ContactSection({
                   </div>
                 </div>
               </a>
+
+              {(site.instagramUrl || DEFAULT_CMS_CONTENT.site.instagramUrl) && (
+                <a
+                  href={site.instagramUrl || DEFAULT_CMS_CONTENT.site.instagramUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() =>
+                    trackAnalyticsEvent("instagram_click", {
+                      event_category: "social",
+                      location: "contact_section",
+                    })
+                  }
+                  className="rounded-xl bg-[#13161B] border border-white/[0.09] hover:border-[#C49A52]/50 p-4 flex items-center justify-between gap-3 transition-colors group"
+                >
+                  <div className="flex items-center gap-3.5 min-w-0">
+                    <div className="w-10 h-10 rounded-lg bg-[#C49A52]/12 border border-[#C49A52]/30 flex items-center justify-center text-[#DFBE82] shrink-0">
+                      <Instagram className="w-4 h-4" />
+                    </div>
+                    <div className="min-w-0">
+                      <div className="font-mono text-[10px] uppercase tracking-wider text-[#8C94A3]">
+                        INSTAGRAM
+                      </div>
+                      <div className="text-sm font-medium text-[#F4F3EF] group-hover:text-[#DFBE82] transition-colors truncate">
+                        {site.instagramHandle ||
+                          DEFAULT_CMS_CONTENT.site.instagramHandle ||
+                          "@beratsirma.com.tr"}
+                      </div>
+                    </div>
+                  </div>
+                  <ArrowUpRight className="w-4 h-4 text-[#8C94A3] group-hover:text-[#DFBE82] shrink-0 transition-colors" />
+                </a>
+              )}
 
               <a
                 href={site.whatsappUrl}

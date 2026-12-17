@@ -95,6 +95,18 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const envSocialLinks = (process.env.NEXT_PUBLIC_SOCIAL_LINKS || "")
+    .split(",")
+    .map((s) => s.trim())
+    .filter(Boolean);
+  const socialLinks = Array.from(
+    new Set(
+      [SITE.instagramUrl, SITE.facebookUrl, ...envSocialLinks].filter(
+        (u): u is string => Boolean(u && u.trim())
+      )
+    )
+  );
+
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
@@ -117,13 +129,7 @@ export default function RootLayout({
         jobTitle: SITE.roleTitle,
         description: SEO_CONFIG.defaultDescription,
         knowsLanguage: "tr",
-        ...(process.env.NEXT_PUBLIC_SOCIAL_LINKS
-          ? {
-              sameAs: process.env.NEXT_PUBLIC_SOCIAL_LINKS.split(",")
-                .map((s) => s.trim())
-                .filter(Boolean),
-            }
-          : {}),
+        ...(socialLinks.length > 0 ? { sameAs: socialLinks } : {}),
         knowsAbout: [
           "Dijital Pazarlama ve 360 Derece Dijital Reklam",
           "Kurumsal Sosyal Medya Yönetimi",
@@ -165,6 +171,7 @@ export default function RootLayout({
           "Rakip Analizi ve Reklam Bütçe Raporlama",
         ],
         founder: { "@id": `${SEO_CONFIG.siteUrl}/#person` },
+        ...(socialLinks.length > 0 ? { sameAs: socialLinks } : {}),
         hasOfferCatalog: {
           "@type": "OfferCatalog",
           name: "Dijital Pazarlama, Reklam, Tasarım, Prodüksiyon ve Web Hizmetleri",

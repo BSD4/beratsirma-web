@@ -67,6 +67,9 @@ export interface CmsContent {
     phoneDisplay: string;
     phoneRaw: string;
     whatsappUrl: string;
+    instagramUrl?: string;
+    instagramHandle?: string;
+    facebookUrl?: string;
     location: string;
     navLinks: CmsNavLink[];
     contactTopics: string[];

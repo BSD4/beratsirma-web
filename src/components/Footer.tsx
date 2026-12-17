@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowUp } from "lucide-react";
+import { ArrowUp, Instagram } from "lucide-react";
 import { DEFAULT_CMS_CONTENT } from "@/data/cms-defaults";
 import { CookieSettingsButton } from "@/components/CookieSettingsButton";
 import type { CmsContent } from "@/types/cms";
@@ -11,6 +11,11 @@ export function Footer({
   site?: CmsContent["site"];
   copyrightName?: string;
 }) {
+  const instagramUrl = site.instagramUrl || DEFAULT_CMS_CONTENT.site.instagramUrl;
+  const instagramHandle =
+    site.instagramHandle || DEFAULT_CMS_CONTENT.site.instagramHandle || "@beratsirma.com.tr";
+  const facebookUrl = site.facebookUrl?.trim();
+
   return (
     <footer className="bg-[#080A0D] text-[#A7AEBA] border-t border-white/[0.07]">
       <div className="max-w-7xl mx-auto px-5 sm:px-8 py-10 space-y-6">
@@ -41,7 +46,30 @@ export function Footer({
             </Link>
           </nav>
 
-          <div className="flex items-center gap-4 text-xs text-[#7A8291]">
+          <div className="flex flex-wrap items-center gap-3 text-xs text-[#7A8291]">
+            {instagramUrl && (
+              <a
+                href={instagramUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`Instagram ${instagramHandle}`}
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-white/12 bg-white/[0.03] text-[#D1D5DB] hover:border-[#C49A52] hover:text-[#DFBE82] transition-colors"
+              >
+                <Instagram className="w-3.5 h-3.5 text-[#C49A52]" />
+                <span>{instagramHandle}</span>
+              </a>
+            )}
+            {facebookUrl && (
+              <a
+                href={facebookUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Facebook Sayfası"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-white/12 bg-white/[0.03] text-[#D1D5DB] hover:border-[#C49A52] hover:text-[#DFBE82] transition-colors"
+              >
+                <span>Facebook</span>
+              </a>
+            )}
             <span>
               © {new Date().getFullYear()} {copyrightName}
             </span>

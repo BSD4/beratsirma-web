@@ -11,6 +11,9 @@ export const SITE = {
   phoneRaw: "+905397315397",
   whatsappUrl:
     "https://wa.me/905397315397?text=Merhaba%20Berat%20Bey%2C%20firmam%C4%B1z%20i%C3%A7in%20dijital%20pazarlama%2C%20reklam%20ve%20tasar%C4%B1m%20hizmetleriniz%20hakk%C4%B1nda%20g%C3%B6r%C3%BC%C5%9Fmek%20isteriz.",
+  instagramUrl: "https://www.instagram.com/beratsirma.com.tr/",
+  instagramHandle: "@beratsirma.com.tr",
+  facebookUrl: "",
   location: "Türkiye · Uzaktan & Yerinde Çekim / Yönetim",
   navLinks: [
     { label: "Hizmetlerimiz", href: "/#hizmetler" },
