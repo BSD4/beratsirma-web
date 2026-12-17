@@ -11,6 +11,7 @@ import {
   saveStoredConsent,
   type CookiePreferences,
 } from "@/lib/cookie-consent";
+import { SEO_CONFIG } from "@/data/seo";
 
 const GA_SCRIPT_DOM_ID = "bs-ga4-script";
 const META_SCRIPT_DOM_ID = "bs-meta-pixel-script";
@@ -19,8 +20,10 @@ function ensureGtagStub() {
   if (typeof window === "undefined") return;
   window.dataLayer = window.dataLayer || [];
   if (typeof window.gtag !== "function") {
-    window.gtag = function gtag(...args: unknown[]) {
-      window.dataLayer?.push(args);
+    // Google gtag.js strictly requires native `arguments` objects inside dataLayer (not plain Arrays)
+    window.gtag = function gtag() {
+      // eslint-disable-next-line prefer-rest-params
+      window.dataLayer?.push(arguments);
     };
   }
 }
@@ -28,7 +31,8 @@ function ensureGtagStub() {
 function initDefaultConsent() {
   if (typeof window === "undefined") return;
   ensureGtagStub();
-  if (!(window as unknown as Record<string, boolean>).__bsConsentDefaultSet) {
+  const win = window as unknown as Record<string, boolean>;
+  if (!win.__bsConsentDefaultSet) {
     window.gtag?.("consent", "default", {
       ad_storage: "denied",
       ad_user_data: "denied",
@@ -38,7 +42,7 @@ function initDefaultConsent() {
       security_storage: "granted",
       wait_for_update: 500,
     });
-    (window as unknown as Record<string, boolean>).__bsConsentDefaultSet = true;
+    win.__bsConsentDefaultSet = true;
   }
 }
 
@@ -60,18 +64,22 @@ function loadGa4Script(gaId: string, prefs: { analytics: boolean; marketing: boo
   initDefaultConsent();
   updateGoogleConsent(prefs);
 
+  const win = window as unknown as Record<string, boolean>;
+  if (!win.__bsGaConfigured) {
+    window.gtag?.("js", new Date());
+    window.gtag?.("config", gaId, {
+      anonymize_ip: true,
+      page_path: window.location.pathname + window.location.search,
+    });
+    win.__bsGaConfigured = true;
+  }
+
   if (!document.getElementById(GA_SCRIPT_DOM_ID)) {
     const script = document.createElement("script");
     script.id = GA_SCRIPT_DOM_ID;
     script.async = true;
     script.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(gaId)}`;
     document.head.appendChild(script);
-
-    window.gtag?.("js", new Date());
-    window.gtag?.("config", gaId, {
-      anonymize_ip: true,
-      page_path: window.location.pathname + window.location.search,
-    });
   }
 }
 
@@ -106,7 +114,7 @@ export function ConsentAndAnalytics({
   const pathname = usePathname();
   const isAdminRoute = pathname?.startsWith("/bs");
 
-  const gaId = (gaIdProp || process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID || "").trim();
+  const gaId = (gaIdProp || SEO_CONFIG.gaMeasurementId || "").trim();
   const metaPixelId = (
     metaPixelIdProp ||
     process.env.NEXT_PUBLIC_META_PIXEL_ID ||
@@ -184,6 +192,7 @@ export function ConsentAndAnalytics({
     if (!gaId || !consent?.analytics || isAdminRoute) return;
     if (typeof window !== "undefined" && document.getElementById(GA_SCRIPT_DOM_ID)) {
       window.gtag?.("config", gaId, {
+        anonymize_ip: true,
         page_path: pathname,
       });
     }
@@ -213,7 +222,6 @@ export function ConsentAndAnalytics({
 
   return (
     <>
-      {/* Subtle Bottom-Left Cookie Banner */}
       {mounted && showBanner && !showModal && (
         <div
           role="dialog"
@@ -282,7 +290,6 @@ export function ConsentAndAnalytics({
         </div>
       )}
 
-      {/* Cookie Preferences Modal */}
       {mounted && showModal && (
         <div
           role="dialog"

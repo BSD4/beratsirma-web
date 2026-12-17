@@ -214,7 +214,7 @@ export default function RootLayout({
         />
         {children}
         <ConsentAndAnalytics
-          gaId={process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID}
+          gaId={SEO_CONFIG.gaMeasurementId}
           metaPixelId={process.env.NEXT_PUBLIC_META_PIXEL_ID}
         />
       </body>

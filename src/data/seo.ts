@@ -8,6 +8,7 @@ export const SEO_CONFIG = {
   ogDescription:
     "Sosyal medya yönetimi, Instagram & Google reklamları, SEO, ürün fotoğraf-video çekimi, tanıtım filmi, grafik tasarım, e-katalog, web sitesi ve yapay zekâ otomasyonu — firmanızın tüm dijital işleri tek elden.",
   googleVerification: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION || undefined,
+  gaMeasurementId: (process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID || "G-YBRBGHNNRH").trim(),
 };
 
 export const SEO_KEYWORDS: string[] = [
